@@ -5,6 +5,9 @@ Single-user wardrobe and daily outfit journal. Static PWA, no backend; all photo
 ## Run locally (PC)
 Double-click `start.bat` (needs Python or Node.js), it opens http://localhost:8080.
 
+## Test without API credits
+Open http://localhost:8080/?mock=1 . Claude answers are faked and Today offers a demo closet. The Daily log tab offers demo selfies (normal, too dark, feet cut off). The Recap tab has a "Load demo month" button that fills the month with demo outfits, selfies and ratings ("Remove demo" clears them). Turn off with ?mock=0 .
+
 ## Structure
 ```
 index.html             app shell + bottom tab bar
@@ -21,12 +24,22 @@ js/garments.js         flat SVG garment shapes (used for the mannequin later)
 js/mannequin.js        parametric mannequin silhouettes from measurements
 js/profile.js          body, mannequin, inspiration, quiz, style profile data
 js/ui.js               shared helpers
+js/weather.js          Open-Meteo weather + geolocation / city search
+js/stylist.js          Claude outfit suggestion chat (stage 3)
+js/outfits.js          outfit history + today's session
+js/outfit-render.js    outfit drawn as flat SVG on the mannequin
+js/log.js              stage 4 photos, reference photo, light check, worn outfits, ratings
+js/camera.js           full-screen mirror selfie camera with body outline, distance lines, ghost overlay
+js/matcher.js          Claude matches pieces in the selfie to wardrobe items
+js/recap.js            stage 5 monthly stats + missing-piece analysis
+js/recap-card.js       shareable recap image card (canvas, 1080x1350)
+js/mock.js             mock mode (?mock=1) with fake Claude answers + demo closet
 js/views/              wardrobe, review, item, editor, settings, profile, body, style, placeholders
 ```
 
 ## Stages
 1. Wardrobe (done): bulk upload, Claude auto-tagging, confirm/edit.
 2. Profile (done): measurements + optional photo (on-device only), mannequin presets, inspiration + quiz -> Claude style profile.
-3. Daily suggestions.
-4. Daily log with camera guide.
-5. Monthly recap.
+3. Daily suggestions (done): Open-Meteo weather + style profile + history -> Claude outfit, chat to refine, flat SVG outfit on your mannequin.
+4. Daily log (done): camera guide (outline, distance lines, tip card, reference ghost, dark / cut-off warnings), Claude matches pieces, confirm, thumbs up/down feeds suggestions. Every photo is kept.
+5. Monthly recap (done): mirror photo collage, most-worn upper-body pieces, least-worn items, style + color breakdown, best-rated outfits, the one missing piece that unlocks the most new outfits, Claude's short note, export as a shareable PNG card.

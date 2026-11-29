@@ -19,8 +19,9 @@ const SHAPES = {
 const TYPE_MAP = [
   [/coat|parka|trench|puffer/, 'coat'],
   [/jacket|blazer|bomber|cardigan|vest|gilet/, 'jacket'],
+  [/t-?shirt|\btee\b|tank|polo|camisole|crop top/, 'tee'],
   [/sweater|jumper|hoodie|sweatshirt|knit|long ?sleeve|shirt|blouse|turtleneck/, 'longsleeve'],
-  [/t-?shirt|tee|tank|top|polo|camisole/, 'tee'],
+  [/top/, 'tee'],
   [/short/, 'shorts'],
   [/skirt/, 'skirt'],
   [/jean|trouser|chino|pant|legging|jogger/, 'pants'],
@@ -40,7 +41,7 @@ export function shapeFor(item) {
 }
 
 let patId = 0;
-function patternDef(id, pattern, c1, c2) {
+export function patternDef(id, pattern, c1, c2) {
   switch (pattern) {
     case 'striped': return `<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${c1}"/><rect width="8" height="3" fill="${c2}"/></pattern>`;
     case 'checked': return `<pattern id="${id}" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${c1}"/><rect width="6" height="12" fill="${c2}" opacity=".5"/><rect width="12" height="6" fill="${c2}" opacity=".5"/></pattern>`;

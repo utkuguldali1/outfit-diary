@@ -8,6 +8,9 @@ import { renderSoon } from './views/soon.js';
 import { renderProfile } from './views/profile.js';
 import { renderBody } from './views/body.js';
 import { renderStyle } from './views/style.js';
+import { renderToday } from './views/today.js';
+import { renderLog } from './views/log.js';
+import { renderRecap } from './views/recap.js';
 
 const routes = [
   [/^\/wardrobe$/, renderWardrobe, 'wardrobe'],
@@ -17,20 +20,23 @@ const routes = [
   [/^\/profile$/, renderProfile, 'profile'],
   [/^\/profile\/body$/, renderBody, 'profile'],
   [/^\/profile\/style$/, renderStyle, 'profile'],
-  [/^\/(today|log|recap)$/, renderSoon, null],
+  [/^\/today$/, renderToday, 'today'],
+  [/^\/log$/, renderLog, 'log'],
+  [/^\/log\/(\d{4}-\d{2}-\d{2})$/, renderLog, 'log'],
+  [/^\/recap$/, renderRecap, 'recap'],
 ];
 
 const view = document.getElementById('view');
 let cleanup = null;
 
 async function route() {
-  const path = (location.hash || '#/wardrobe').slice(1);
+  const path = (location.hash || '#/today').slice(1);
   let match = null;
   for (const [re, fn, tab] of routes) {
     const m = path.match(re);
     if (m) { match = { fn, tab: tab || m[1], params: m.slice(1) }; break; }
   }
-  if (!match) { location.hash = '#/wardrobe'; return; }
+  if (!match) { location.hash = '#/today'; return; }
   if (typeof cleanup === 'function') cleanup();
   cleanup = null;
   document.querySelectorAll('#tabbar a').forEach((a) => {

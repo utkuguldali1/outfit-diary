@@ -22,7 +22,7 @@ export async function renderSettings(el) {
       <p class="hint" id="storage">Checking…</p>
       <p class="small muted" style="margin:0">Photos and data stay in this browser. Clearing site data or uninstalling the app deletes them.</p>
     </div>
-    <p class="small muted" style="text-align:center">Outfit Diary · stage 2</p>`;
+    <p class="small muted" style="text-align:center">Outfit Diary · stage 3</p>`;
 
   const key = el.querySelector('#key');
   const status = el.querySelector('#status');

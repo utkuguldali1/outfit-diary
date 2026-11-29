@@ -73,7 +73,7 @@ export function geometry(m, v = {}) {
 }
 
 // Closed smooth path through points (Catmull-Rom -> cubic Bezier).
-function smooth(pts, closed = true) {
+export function smooth(pts, closed = true) {
   const n = pts.length;
   const p = (i) => pts[closed ? (i + n) % n : clamp(i, 0, n - 1)];
   let d = `M${f1(pts[0][0])} ${f1(pts[0][1])}`;
@@ -85,7 +85,7 @@ function smooth(pts, closed = true) {
   }
   return d + (closed ? ' Z' : '');
 }
-const f1 = (n) => Math.round(n * 10) / 10;
+export const f1 = (n) => Math.round(n * 10) / 10;
 
 function bodyPath(g) {
   const fem = g.frame === 'feminine' ? 1 : g.frame === 'neutral' ? 0.5 : 0;
@@ -143,19 +143,24 @@ function armPath(g, side) {
 export function mannequinSVG(m, v = {}, { width = 120, fill = '#DCD5EE', stroke = 'rgba(38,33,58,.28)', guides = false, cls = '' } = {}) {
   const g = geometry(m, v);
   const height = Math.round(width * VB.h / VB.w);
-  const st = `stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"`;
   let guide = '';
   if (guides) {
     const line = (y, hw, label) => `<line x1="${f1(CX - hw - 6)}" x2="${f1(CX + hw + 6)}" y1="${f1(y)}" y2="${f1(y)}" stroke="#B4432A" stroke-width="1.2" stroke-dasharray="3 3"/><text x="${f1(CX + hw + 9)}" y="${f1(y + 3.5)}" font-size="10" fill="#8E3320" font-family="DM Sans, sans-serif">${label}</text>`;
     guide = line(g.chestY, g.chestHW, 'chest') + line(g.waistY, g.waistHW, 'waist') + line(g.hipY, g.hipHW, 'hips');
   }
   return `<svg class="${cls}" width="${width}" height="${height}" viewBox="0 0 ${VB.w} ${VB.h}" aria-hidden="true">
-    <path d="${armPath(g, 1)}" fill="${fill}" ${st}/>
-    <path d="${armPath(g, -1)}" fill="${fill}" ${st}/>
-    <path d="${bodyPath(g)}" fill="${fill}" ${st}/>
-    <ellipse cx="${CX}" cy="${f1(g.headCY)}" rx="${f1(g.headRX)}" ry="${f1(g.headRY)}" fill="${fill}" ${st}/>
+    ${mannequinShapes(g, fill, stroke)}
     ${guide}
   </svg>`;
+}
+
+// Bare figure markup (no <svg> wrapper), used by the outfit renderer.
+export function mannequinShapes(g, fill = '#DCD5EE', stroke = 'rgba(38,33,58,.28)') {
+  const st = `stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"`;
+  return `<path d="${armPath(g, 1)}" fill="${fill}" ${st}/>
+    <path d="${armPath(g, -1)}" fill="${fill}" ${st}/>
+    <path d="${bodyPath(g)}" fill="${fill}" ${st}/>
+    <ellipse cx="${CX}" cy="${f1(g.headCY)}" rx="${f1(g.headRX)}" ry="${f1(g.headRY)}" fill="${fill}" ${st}/>`;
 }
 
 // Preset silhouettes generated around the measurements; the user picks one.

@@ -1,8 +1,6 @@
 import { icons } from '../ui.js';
 
 const INFO = {
-  today: ['Today', 'Daily outfit suggestions based on weather and your style arrive in stage 3.'],
-  log: ['Daily log', 'The mirror selfie guide and outfit matching arrive in stage 4.'],
   recap: ['Monthly recap', 'Your monthly collage and stats arrive in stage 5.'],
 };
 
