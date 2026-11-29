@@ -1,0 +1,16 @@
+{
+  "name": "Outfit Diary",
+  "short_name": "Outfits",
+  "description": "Your wardrobe and daily outfit journal.",
+  "start_url": "./#/wardrobe",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EFEBF7",
+  "theme_color": "#EFEBF7",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
