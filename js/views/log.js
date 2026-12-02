@@ -94,7 +94,8 @@ export async function renderLog(el, dateParam) {
     if (p.quality && p.quality.tooDark) w.push(['Photo is too dark', 'Turn on a light or face the window, then retake.']);
     else if (p.framing && (p.framing.lighting === 'dark' || p.framing.lighting === 'dim')) w.push(['Lighting is dim', 'Colors may look off. More light next time helps.']);
     if (p.quality && p.quality.tooBright) w.push(['Too much light behind you', 'Avoid standing with the window behind you.']);
-    if (p.framing && (p.framing.fullBody === false || (p.framing.cutOff || []).length)) {
+    if (p.framing && p.framing.person === false) w.push(['No one found in the photo', 'Stand inside the outline with your whole body in view.']);
+    else if (p.framing && (p.framing.fullBody === false || (p.framing.cutOff || []).length)) {
       const parts = (p.framing.cutOff || []).join(' and ') || 'part of your body';
       w.push([`Body cut off: ${parts}`, 'Step back until your head and feet touch the lines.']);
     }

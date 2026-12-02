@@ -3,6 +3,7 @@
 // feet areas of the photo confirm it or suggest other items. You confirm by tapping.
 import { dominantColors, hexDist } from './local/color.js';
 import { analyzeLight } from './log.js';
+import { checkBody } from './local/pose.js';
 import { isMock, mockMatch } from './mock.js';
 
 const REGIONS = {
@@ -30,8 +31,19 @@ export async function matchPhoto(photoBlob, items, plannedIds = [], { mockHint =
       unmatched: [], framing: out.framing, message: out.message, at: Date.now(),
     };
   }
+  const body = await checkBody(photoBlob).catch(() => null);
+  const regions = { ...REGIONS };
+  if (body && body.box) {
+    // Put the color areas on the actual body: chest, thighs, feet.
+    const b = body.box, cl = (v) => Math.max(0, Math.min(1, v));
+    const pad = (b.x1 - b.x0) * 0.1;
+    regions.upper = { x0: cl(b.x0 + pad), x1: cl(b.x1 - pad), y0: cl(b.shoulder + (b.hip - b.shoulder) * 0.15), y1: cl(b.hip - (b.hip - b.shoulder) * 0.1) };
+    regions.lower = { x0: cl(b.x0), x1: cl(b.x1), y0: cl(b.hip + (b.knee - b.hip) * 0.1), y1: cl(b.knee) };
+    regions.shoes = { x0: cl(b.x0 - pad * 2), x1: cl(b.x1 + pad * 2), y0: cl(b.ankle), y1: cl(b.ankle + (b.ankle - b.knee) * 0.35) };
+  }
   const seen = {};
-  for (const [k, r] of Object.entries(REGIONS)) {
+  for (const [k, r] of Object.entries(regions)) {
+    if (r.y1 - r.y0 < 0.02 || r.x1 - r.x0 < 0.02) { seen[k] = []; continue; }
     try { seen[k] = await dominantColors(photoBlob, { max: 3, region: r, dropBackground: false }); } catch { seen[k] = []; }
   }
   const light = await analyzeLight(photoBlob).catch(() => null);
@@ -56,8 +68,9 @@ export async function matchPhoto(photoBlob, items, plannedIds = [], { mockHint =
   return {
     matches,
     unmatched: [],
-    framing: { fullBody: true, cutOff: [], lighting },
-    message: matches.length ? 'Check the pieces below and tap to fix anything.' : 'Pick what you wore below.',
+    framing: { fullBody: body ? body.fullBody : true, cutOff: body ? body.cutOff : [], lighting, checked: !!body, person: body ? body.person : null },
+    message: body && !body.person ? 'I could not find a person in this photo. Pick what you wore below.'
+      : matches.length ? 'Check the pieces below and tap to fix anything.' : 'Pick what you wore below.',
     at: Date.now(),
   };
 }

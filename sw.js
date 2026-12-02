@@ -1,8 +1,8 @@
 // Offline cache for the app shell. Bump VERSION whenever app files change.
-const VERSION = 'v6-free';
+const VERSION = 'v7-free';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/app.js', 'js/db.js', 'js/image.js', 'js/ai.js', 'js/local/color.js', 'js/local/tagger.js', 'js/local/style.js', 'js/local/engine.js', 'js/items.js', 'js/garments.js', 'js/ui.js',
+  'js/app.js', 'js/db.js', 'js/image.js', 'js/ai.js', 'js/local/color.js', 'js/local/tagger.js', 'js/local/style.js', 'js/local/engine.js', 'js/local/pose.js', 'js/local/vision.js', 'js/local/classify.js', 'js/backup.js', 'js/items.js', 'js/garments.js', 'js/ui.js',
   'js/views/wardrobe.js', 'js/views/review.js', 'js/views/item.js', 'js/views/editor.js',
   'js/views/settings.js', 'js/views/soon.js',
   'js/mannequin.js', 'js/profile.js', 'js/views/profile.js', 'js/views/body.js', 'js/views/style.js',
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (e) => {
     }).catch(() => caches.match(req).then((r) => r || caches.match('index.html'))));
     return;
   }
-  // CDN files (SDK, fonts): cache first, they are versioned.
+  // CDN files (pose model, fonts): cache first, they are versioned.
   e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
     if (res.ok || res.type === 'opaque') {
       const copy = res.clone();

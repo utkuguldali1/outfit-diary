@@ -2,6 +2,7 @@
 // category/type/season/style are filled from defaults and confirmed by the user
 // in the review screen (one tap per field).
 import { dominantColors, patternGuess } from './color.js';
+import { guessType } from './classify.js';
 
 // Garment type -> sensible defaults. Picking a type in the editor fills the rest.
 export const TYPE_DEFAULTS = {
@@ -47,13 +48,21 @@ export function applyTypeDefaults(tags, type) {
 }
 
 // Photo -> raw tags (same shape the editor expects). confidence 'auto' = colors
-// are measured, the rest is a default the user should check.
+// are measured and the type is the classifier's guess; the user confirms.
 export async function tagLocally(photoBlob) {
-  const [colors, pattern] = await Promise.all([dominantColors(photoBlob, { max: 3 }), patternGuess(photoBlob)]);
+  const [colors, pattern, guess] = await Promise.all([
+    dominantColors(photoBlob, { max: 3 }), patternGuess(photoBlob), guessType(photoBlob).catch(() => null),
+  ]);
   const main = colors[0] ? colors[0].name : '';
-  return {
+  let tags = {
     name: main ? `${main[0].toUpperCase()}${main.slice(1)} piece` : 'New piece',
     category: 'upper', type: '', colors: colors.map(({ name, hex }) => ({ name, hex })),
     pattern, seasons: [], styles: [], warmth: 3, confidence: 'auto',
   };
+  if (guess) {
+    tags = applyTypeDefaults(tags, guess.type);
+    if (guess.type === 'jeans') tags.pattern = 'denim';
+    tags.name = `${main ? main[0].toUpperCase() + main.slice(1) + ' ' : ''}${guess.type}`;
+  }
+  return tags;
 }

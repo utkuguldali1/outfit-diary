@@ -191,7 +191,7 @@ export function openCamera({ reference = null, body = null, variant = {}, firstT
         <img src="${URL.createObjectURL(blob)}" alt="Your photo">
         <div class="cam-review-bar">
           ${warn.map((w) => `<p class="cam-warn">⚠️ ${esc(w)}</p>`).join('')}
-          ${!warn.length ? '<p class="cam-okline">Light looks good. Keep your whole body inside the outline.</p>' : ''}
+          ${!warn.length ? '<p class="cam-okline">Light looks good. Your whole body is checked on this phone after the shot.</p>' : ''}
           <div class="row">
             <button class="btn btn-ghost" data-act="retake">Retake</button>
             <button class="btn btn-primary" data-act="use">${warn.length ? 'Use anyway' : 'Use photo'}</button>

@@ -30,7 +30,7 @@ export function mountEditor(el, item) {
       <img src="${blobUrl(item.photo)}" alt="Photo of the item">
       <div class="svgprev" id="prev" title="Preview used on the mannequin"></div>
     </div>
-    ${t.confidence === 'auto' ? '<div class="banner"><div><strong>Colors came from the photo</strong><span>Pick the type, the rest fills in</span></div></div>' : ''}
+    ${t.confidence === 'auto' ? '<div class="banner"><div><strong>Colors came from the photo</strong><span>Type is a guess, tap the right one if needed</span></div></div>' : ''}
     <div class="panel">
       <div class="field"><label for="f-name">Name</label><input class="input" id="f-name" value="${esc(t.name)}" maxlength="40"></div>
       <div class="field"><span class="label">Category</span>${single('category', CATEGORIES, t.category, CAT_LABEL)}</div>
@@ -77,7 +77,7 @@ export function mountEditor(el, item) {
     if (b.dataset.rm !== undefined) { t.colors.splice(Number(b.dataset.rm), 1); drawColors(); preview(); return; }
     if (b.dataset.type) {
       // One tap fills category, warmth, seasons and styles from the type.
-      const autoName = !t.name || / piece$/i.test(t.name) || t.name === 'New piece';
+      const autoName = !t.name || / piece$/i.test(t.name) || t.name === 'New piece' || t.name.toLowerCase() === `${(t.colors[0] && t.colors[0].name) || ''} ${t.type}`.trim().toLowerCase();
       Object.assign(t, applyTypeDefaults(t, b.dataset.type));
       if (autoName) { t.name = cap(`${(t.colors[0] && t.colors[0].name) || ''} ${t.type}`.trim()); el.querySelector('#f-name').value = t.name; }
       el.querySelector('#f-type').value = t.type;
