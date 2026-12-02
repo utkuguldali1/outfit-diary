@@ -1,5 +1,6 @@
 // Tag editor used by both the review flow and the item detail page.
-import { CATEGORIES, PATTERNS, SEASONS, STYLES } from '../claude.js';
+import { CATEGORIES, PATTERNS, SEASONS, STYLES } from '../ai.js';
+import { TYPE_DEFAULTS, applyTypeDefaults } from '../local/tagger.js';
 import { garmentSVG } from '../garments.js';
 import { blobUrl } from '../image.js';
 import { esc, cap } from '../ui.js';
@@ -29,11 +30,12 @@ export function mountEditor(el, item) {
       <img src="${blobUrl(item.photo)}" alt="Photo of the item">
       <div class="svgprev" id="prev" title="Preview used on the mannequin"></div>
     </div>
-    ${t.confidence === 'low' ? '<div class="banner warn"><div><strong>Claude wasn\'t sure about this one</strong><span>Please double-check the tags</span></div></div>' : ''}
+    ${t.confidence === 'auto' ? '<div class="banner"><div><strong>Colors came from the photo</strong><span>Pick the type, the rest fills in</span></div></div>' : ''}
     <div class="panel">
       <div class="field"><label for="f-name">Name</label><input class="input" id="f-name" value="${esc(t.name)}" maxlength="40"></div>
       <div class="field"><span class="label">Category</span>${single('category', CATEGORIES, t.category, CAT_LABEL)}</div>
-      <div class="field"><label for="f-type">Type</label><input class="input" id="f-type" value="${esc(t.type)}" placeholder="e.g. sweater, jeans, sneakers" maxlength="30"></div>
+      <div class="field"><label for="f-type">Type</label><input class="input" id="f-type" value="${esc(t.type)}" placeholder="e.g. sweater, jeans, sneakers" maxlength="30">
+        <div class="chips type-picks" id="typePicks">${Object.keys(TYPE_DEFAULTS).map((k) => `<button type="button" class="chip chip-sm" data-type="${esc(k)}" aria-pressed="${k === t.type}">${esc(cap(k))}</button>`).join('')}</div></div>
       <div class="field"><span class="label">Colors</span><div id="colors"></div>
         <button type="button" class="chip chip-sm" id="addColor">+ Add color</button></div>
       <div class="field"><span class="label">Pattern</span>${single('pattern', PATTERNS, t.pattern)}</div>
@@ -73,6 +75,19 @@ export function mountEditor(el, item) {
     if (!b) return;
     if (b.id === 'addColor') { t.colors.push({ name: '', hex: '#FFFFFF' }); drawColors(); preview(); return; }
     if (b.dataset.rm !== undefined) { t.colors.splice(Number(b.dataset.rm), 1); drawColors(); preview(); return; }
+    if (b.dataset.type) {
+      // One tap fills category, warmth, seasons and styles from the type.
+      const autoName = !t.name || / piece$/i.test(t.name) || t.name === 'New piece';
+      Object.assign(t, applyTypeDefaults(t, b.dataset.type));
+      if (autoName) { t.name = cap(`${(t.colors[0] && t.colors[0].name) || ''} ${t.type}`.trim()); el.querySelector('#f-name').value = t.name; }
+      el.querySelector('#f-type').value = t.type;
+      el.querySelector('#f-warmth').value = t.warmth; el.querySelector('#wv').textContent = t.warmth;
+      el.querySelectorAll('#typePicks button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      el.querySelectorAll('[data-single="category"] button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.v === t.category));
+      for (const k of ['seasons', 'styles']) el.querySelectorAll(`[data-multi="${k}"] button`).forEach((x) => x.setAttribute('aria-pressed', t[k].includes(x.dataset.v)));
+      preview();
+      return;
+    }
     const s = b.parentElement.dataset.single;
     const m = b.parentElement.dataset.multi;
     if (s) {

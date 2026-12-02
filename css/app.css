@@ -446,3 +446,4 @@ body.cam-open #tabbar { display: none; }
 .mini-fig { width: 44px; height: 44px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
 .card-sheet { max-height: 92vh; }
 .card-preview { width: 100%; border-radius: 16px; margin: 0 0 12px; box-shadow: 0 2px 12px rgba(38,33,58,.12); }
+.type-picks { padding: 8px 0 2px; }

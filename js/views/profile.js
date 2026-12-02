@@ -37,7 +37,7 @@ export async function renderProfile(el) {
       <span class="link-more">Edit style</span>
     </a>` : `
     <div class="panel setup-card">
-      <div class="grow"><h2>Build your style profile</h2><p class="hint">Upload 10 to 20 Pinterest screenshots and answer 5 quick questions. Claude sums up your style.</p>
+      <div class="grow"><h2>Build your style profile</h2><p class="hint">Upload 10 to 20 Pinterest screenshots and answer 5 quick questions. Your style is summed up on this phone.</p>
       <a class="btn btn-primary" href="#/profile/style">Start</a></div>
     </div>`;
 

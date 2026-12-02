@@ -3,8 +3,7 @@ import { db } from './db.js';
 import { listItems, STATUS } from './items.js';
 import { listOutfits } from './outfits.js';
 import { listPhotos } from './log.js';
-import { askJSON } from './claude.js';
-import { isMock, mockRecapNote } from './mock.js';
+
 
 export const monthKey = (d = new Date()) => d.toLocaleDateString('en-CA').slice(0, 7); // YYYY-MM
 export const shiftMonth = (key, n) => {
@@ -227,32 +226,19 @@ export function missingPiece(items, worn = []) {
   return { base, top: results[0] || null, runnersUp: results.slice(1, 3) };
 }
 
-// ---------- Claude's short note (text only, no photos) ----------
-const NOTE_SCHEMA = {
-  type: 'object', additionalProperties: false, required: ['headline', 'note'],
-  properties: {
-    headline: { type: 'string', description: 'A playful 2 to 5 word title for this month of outfits.' },
-    note: { type: 'string', description: 'Two short, warm sentences about the month. Plain language, no lists, no emojis.' },
-  },
-};
-
+// ---------- Short note (template, on-device) ----------
 export async function recapNote(r) {
-  const facts = {
-    month: monthLabel(r.key),
-    daysLogged: r.counts.days,
-    thumbsUp: r.counts.up, thumbsDown: r.counts.down,
-    mostWornTops: r.topUpper.map((x) => `${x.item.tags.name} (${x.count}x)`),
-    neverWorn: r.neverWorn,
-    styleMix: r.styles.map((s) => `${s.style} ${s.percent}%`),
-    topColors: r.colors.map((c) => c.name),
-    missingPiece: r.missing.top ? `${r.missing.top.item.tags.name} (+${r.missing.top.gain} outfits)` : 'none',
-  };
-  if (isMock()) return mockRecapNote(facts);
-  return askJSON({
-    system: 'You write the short note on a monthly outfit recap card for one person. Be specific to the facts, kind and light. Never invent facts.',
-    content: [{ type: 'text', text: 'This month in numbers:\n' + JSON.stringify(facts, null, 1) }],
-    schema: NOTE_SCHEMA, maxTokens: 600, effort: 'low',
-  });
+  const top = r.topUpper[0] ? r.topUpper[0].item.tags.name.toLowerCase() : '';
+  const lead = r.styles[0] ? r.styles[0].style : '';
+  const headline = !r.counts.days ? 'A fresh start'
+    : r.counts.up > r.counts.down * 2 ? (lead ? `A very ${lead} month` : 'A month of wins')
+    : r.counts.down > r.counts.up ? 'A month of trying things'
+    : lead ? `Mostly ${lead}` : 'Steady and stylish';
+  const parts = [`You logged ${r.counts.days} outfit${r.counts.days === 1 ? '' : 's'}${top ? ` and your ${top} was the clear favorite` : ''}.`];
+  if (r.missing.top) parts.push(`One new piece, ${r.missing.top.item.tags.name.toLowerCase()}, would open up ${r.missing.top.gain} fresh combos.`);
+  else if (r.neverWorn) parts.push(`${r.neverWorn} piece${r.neverWorn === 1 ? '' : 's'} sat out this month, give them a turn.`);
+  else parts.push('Your closet already covers a lot of ground.');
+  return { headline, note: parts.join(' ') };
 }
 
 // Remove demo month data (mock mode only).

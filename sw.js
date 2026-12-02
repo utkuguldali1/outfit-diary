@@ -1,8 +1,8 @@
 // Offline cache for the app shell. Bump VERSION whenever app files change.
-const VERSION = 'v5-stage5';
+const VERSION = 'v6-free';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/app.js', 'js/db.js', 'js/image.js', 'js/claude.js', 'js/items.js', 'js/garments.js', 'js/ui.js',
+  'js/app.js', 'js/db.js', 'js/image.js', 'js/ai.js', 'js/local/color.js', 'js/local/tagger.js', 'js/local/style.js', 'js/local/engine.js', 'js/items.js', 'js/garments.js', 'js/ui.js',
   'js/views/wardrobe.js', 'js/views/review.js', 'js/views/item.js', 'js/views/editor.js',
   'js/views/settings.js', 'js/views/soon.js',
   'js/mannequin.js', 'js/profile.js', 'js/views/profile.js', 'js/views/body.js', 'js/views/style.js',
@@ -26,8 +26,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Never cache API calls (Claude, weather).
-  if (url.hostname.endsWith('anthropic.com') || url.hostname.includes('open-meteo')) return;
+  // Never cache live weather.
+  if (url.hostname.includes('open-meteo')) return;
 
   if (url.origin === location.origin) {
     // Network first so updates show up, cache when offline.

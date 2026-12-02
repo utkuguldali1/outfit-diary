@@ -26,7 +26,7 @@ export async function renderBody(el) {
   el.innerHTML = `${backHeader('Body & mannequin', '#/profile')}
     <div class="panel">
       <h2>Measurements</h2>
-      <p class="hint">Only height is required. Blanks are filled with typical proportions. Nothing here is sent to Claude.</p>
+      <p class="hint">Only height is required. Blanks are filled with typical proportions. Nothing here leaves this phone.</p>
       <div class="field"><span class="label">Units</span>
         <div class="wrap-chips" id="unit">${['cm', 'in'].map((u) => `<button type="button" class="chip chip-sm" data-v="${u}" aria-pressed="${b.unit === u}">${u === 'cm' ? 'cm / kg' : 'in / lb'}</button>`).join('')}</div></div>
       <div class="field"><span class="label">Base shape</span>
@@ -42,7 +42,7 @@ export async function renderBody(el) {
 
     <div class="panel">
       <h2>Body photo <span class="muted small">(optional)</span></h2>
-      <p class="hint">A full-body photo to compare against the mannequins. It stays on this device and is never sent to Claude.</p>
+      <p class="hint">A full-body photo to compare against the mannequins. It stays on this device.</p>
       <div id="photoBox"></div>
       <input type="file" id="photoFile" accept="image/*" hidden>
     </div>

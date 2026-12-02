@@ -5,7 +5,10 @@ Single-user wardrobe and daily outfit journal. Static PWA, no backend; all photo
 ## Run locally (PC)
 Double-click `start.bat` (needs Python or Node.js), it opens http://localhost:8080.
 
-## Test without API credits
+## Free edition
+Everything runs on the phone: no Claude API, no key, no cost. Only weather is fetched (Open-Meteo, free).
+
+## Demo data
 Open http://localhost:8080/?mock=1 . Claude answers are faked and Today offers a demo closet. The Daily log tab offers demo selfies (normal, too dark, feet cut off). The Recap tab has a "Load demo month" button that fills the month with demo outfits, selfies and ratings ("Remove demo" clears them). Turn off with ?mock=0 .
 
 ## Structure
@@ -18,19 +21,23 @@ icons/                 app icons
 js/app.js              hash router
 js/db.js               IndexedDB wrapper + settings
 js/image.js            on-device resize/compress
-js/claude.js           Claude API calls (key stored locally)
+js/ai.js               on-device AI facade (no API, no key, free)
+js/local/color.js      dominant colors, color names, harmony helpers
+js/local/tagger.js     photo -> colors + type defaults (one-tap type picks)
+js/local/style.js      quiz + inspiration colors -> style profile
+js/local/engine.js     rule-based outfit engine (weather, style, colors, history, ratings)
 js/items.js            wardrobe items + background tagging queue
 js/garments.js         flat SVG garment shapes (used for the mannequin later)
 js/mannequin.js        parametric mannequin silhouettes from measurements
 js/profile.js          body, mannequin, inspiration, quiz, style profile data
 js/ui.js               shared helpers
 js/weather.js          Open-Meteo weather + geolocation / city search
-js/stylist.js          Claude outfit suggestion chat (stage 3)
+js/stylist.js          outfit suggestion turns + quick-tap narrowing (stage 3)
 js/outfits.js          outfit history + today's session
 js/outfit-render.js    outfit drawn as flat SVG on the mannequin
 js/log.js              stage 4 photos, reference photo, light check, worn outfits, ratings
 js/camera.js           full-screen mirror selfie camera with body outline, distance lines, ghost overlay
-js/matcher.js          Claude matches pieces in the selfie to wardrobe items
+js/matcher.js          on-device color match of the selfie to wardrobe items
 js/recap.js            stage 5 monthly stats + missing-piece analysis
 js/recap-card.js       shareable recap image card (canvas, 1080x1350)
 js/mock.js             mock mode (?mock=1) with fake Claude answers + demo closet

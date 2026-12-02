@@ -1,4 +1,4 @@
-// Today: weather + Claude outfit suggestion on the mannequin, refined by chat.
+// Today: weather + on-device outfit suggestion on the mannequin, refined by chat.
 import { listItems, STATUS } from '../items.js';
 import { getBody, getMannequin, getStyle, getQuiz } from '../profile.js';
 import { presetById } from '../mannequin.js';
@@ -6,7 +6,7 @@ import { outfitSVG } from '../outfit-render.js';
 import { getWeather, describe, searchCity, setLocation, locate } from '../weather.js';
 import { stylistTurn } from '../stylist.js';
 import { listOutfits, saveDayOutfit, outfitForDate, todayKey, getSession, saveSession, clearSession } from '../outfits.js';
-import { friendlyError } from '../claude.js';
+import { friendlyError } from '../ai.js';
 import { settings } from '../db.js';
 import { isMock, seedDemo } from '../mock.js';
 import { blobUrl } from '../image.js';
@@ -30,17 +30,17 @@ export async function renderToday(el) {
     <div id="chat"></div>`;
 
   const ctx = async () => {
-    const [all, body, mq, style, quiz, history, apiKey] = await Promise.all([
-      listItems(), getBody(), getMannequin(), getStyle(), getQuiz(), listOutfits(), settings.get('apiKey'),
+    const [all, body, mq, style, quiz, history] = await Promise.all([
+      listItems(), getBody(), getMannequin(), getStyle(), getQuiz(), listOutfits(),
     ]);
     const items = all.filter((i) => i.status === STATUS.CONFIRMED && i.tags);
-    return { items, body, mq, style, quiz, history: history.filter((o) => o.date !== todayKey()), apiKey };
+    return { items, body, mq, style, quiz, history: history.filter((o) => o.date !== todayKey()) };
   };
   let c = await ctx();
 
   // ---------- Mock banner ----------
   if (isMock()) {
-    el.querySelector('#mock').innerHTML = `<div class="banner"><div><strong>Mock mode</strong><span>Claude answers are fake. Open with ?mock=0 to turn off.</span></div>
+    el.querySelector('#mock').innerHTML = `<div class="banner"><div><strong>Mock mode</strong><span>Demo data is on. Open with ?mock=0 to turn off.</span></div>
       ${c.items.some((i) => i.demo) ? '' : '<button class="btn btn-soft" id="seed">Demo closet</button>'}</div>`;
     const seed = el.querySelector('#seed');
     if (seed) seed.onclick = async () => { seed.disabled = true; await seedDemo(); seed.remove(); c = await ctx(); toast('Demo closet added'); drawAll(); autoStart(); };
@@ -103,7 +103,6 @@ export async function renderToday(el) {
   const missing = () => {
     const has = (cat) => c.items.some((i) => i.tags.category === cat);
     const out = [];
-    if (!c.apiKey && !isMock()) out.push(['Add your Claude API key', 'Needed for suggestions', '#/settings', 'Settings']);
     if (!(has('onepiece') || (has('upper') && has('lower')))) out.push(['Add a few clothes first', 'At least one top and one bottom, confirmed', '#/wardrobe', 'Closet']);
     return out;
   };
@@ -123,7 +122,7 @@ export async function renderToday(el) {
     const box = el.querySelector('#look');
     const saved = await outfitForDate(todayKey());
     if (busy) {
-      box.innerHTML = `<div class="panel look-wait"><span class="spinner" style="color:var(--accent)"></span><span>Claude is putting an outfit together…</span></div>`;
+      box.innerHTML = `<div class="panel look-wait"><span class="spinner" style="color:var(--accent)"></span><span>Putting an outfit together…</span></div>`;
       return;
     }
     if (session.question) {
@@ -198,7 +197,7 @@ export async function renderToday(el) {
     box.innerHTML = `<div class="panel chat">
       <div class="bubbles">${(session.log || []).slice(-8).map((m) => `<div class="bubble ${m.who}">${esc(m.text)}</div>`).join('')}</div>
       <div class="chips quick">${QUICK.map((q) => `<button type="button" class="chip chip-sm" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-      <form class="row" id="say"><input class="input" id="msg" placeholder="Tell Claude what to change…" autocomplete="off" enterkeyhint="send"><button class="btn btn-primary" style="flex:none" aria-label="Send">Send</button></form>
+      <form class="row" id="say"><input class="input" id="msg" placeholder="e.g. no jeans, warmer, dressier…" autocomplete="off" enterkeyhint="send"><button class="btn btn-primary" style="flex:none" aria-label="Send">Send</button></form>
       <button class="link-btn small" id="restart">Start over</button>
     </div>`;
     box.querySelectorAll('[data-q]').forEach((b) => { b.onclick = () => send(b.dataset.q); });
@@ -221,9 +220,6 @@ export async function renderToday(el) {
       await saveSession(session);
     } catch (e) {
       console.error(e);
-      // Drop the unanswered user turn so the conversation stays valid.
-      if (session.messages && session.messages.length && session.messages[session.messages.length - 1].role === 'user') session.messages.pop();
-      if (session.messages && !session.messages.length) session.messages = null;
       toast(friendlyError(e), 5000);
     } finally {
       busy = false;

@@ -39,12 +39,12 @@ export async function renderWardrobe(el) {
       el.querySelector('#upBar').style.width = `${(d / t) * 100}%`;
     });
     up.hidden = true;
-    toast(`${n} photo${n === 1 ? '' : 's'} added. Claude is tagging them.`);
+    toast(`${n} photo${n === 1 ? '' : 's'} added. Reading colors…`);
   };
 
   const draw = async () => {
-    const [items, apiKey] = await Promise.all([listItems(), settings.get('apiKey')]);
-    drawBanners(el.querySelector('#banners'), items, apiKey);
+    const items = await listItems();
+    drawBanners(el.querySelector('#banners'), items);
     drawChips(el.querySelector('#chips'), items, draw);
     drawGrid(el.querySelector('#list'), items, file);
   };
@@ -54,19 +54,16 @@ export async function renderWardrobe(el) {
   return () => window.removeEventListener('items-changed', onChange);
 }
 
-function drawBanners(box, items, apiKey) {
+function drawBanners(box, items) {
   const count = (s) => items.filter((i) => i.status === s).length;
   const review = count(STATUS.REVIEW);
   const busy = count(STATUS.TAGGING) + count(STATUS.QUEUED);
   const failed = count(STATUS.ERROR);
   let html = '';
-  if (!apiKey) {
-    html += `<div class="banner warn"><div><strong>Add your Claude API key</strong><span>Needed to tag your clothes automatically</span></div><a class="btn btn-primary" href="#/settings">Settings</a></div>`;
-  }
   if (review) {
-    html += `<div class="banner"><div><strong>${review} item${review === 1 ? '' : 's'} need${review === 1 ? 's' : ''} a quick check</strong><span>Claude tagged them, confirm or edit</span></div><a class="btn btn-soft" href="#/review">Review</a></div>`;
+    html += `<div class="banner"><div><strong>${review} item${review === 1 ? '' : 's'} need${review === 1 ? 's' : ''} a quick check</strong><span>Colors are in, pick the type</span></div><a class="btn btn-soft" href="#/review">Review</a></div>`;
   }
-  if (busy && apiKey) {
+  if (busy) {
     html += `<div class="banner"><div><strong>Tagging ${busy} photo${busy === 1 ? '' : 's'}…</strong><span>You can keep using the app</span></div><span class="spinner" style="color:var(--accent)"></span></div>`;
   }
   if (failed) {

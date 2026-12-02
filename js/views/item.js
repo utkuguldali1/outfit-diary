@@ -11,7 +11,7 @@ export async function renderItem(el, id) {
     const failed = item.status === STATUS.ERROR;
     el.innerHTML = `${backHeader(failed ? 'Tagging failed' : 'Tagging…')}
       <div class="photo-lg"><img src="${blobUrl(item.photo)}" alt="Photo of the item"></div>
-      <div class="panel"><p class="muted" style="margin:0">${failed || item.error ? esc(item.error || 'Unknown error') : 'Claude is looking at this photo. It will be ready to review in a moment.'}</p></div>
+      <div class="panel"><p class="muted" style="margin:0">${failed || item.error ? esc(item.error || 'Unknown error') : 'Reading the colors in this photo…'}</p></div>
       <div class="sticky-actions">
         <button class="btn btn-ghost" id="del">${icons.trash}Delete</button>
         ${failed ? '<button class="btn btn-primary" id="retry">Retry</button>' : '<button class="btn btn-soft" id="manual">Tag by hand</button>'}

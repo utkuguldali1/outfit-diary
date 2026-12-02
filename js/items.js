@@ -1,7 +1,7 @@
 // Wardrobe items: storage + background tagging queue.
 import { db, uid } from './db.js';
 import { resize } from './image.js';
-import { tagItem, friendlyError, MissingKeyError } from './claude.js';
+import { tagItem, friendlyError } from './ai.js';
 
 // status: queued -> tagging -> review -> confirmed   (or error)
 export const STATUS = { QUEUED: 'queued', TAGGING: 'tagging', REVIEW: 'review', CONFIRMED: 'confirmed', ERROR: 'error' };
@@ -98,13 +98,7 @@ async function work(item) {
   } catch (e) {
     const fresh = await getItem(item.id);
     if (!fresh || fresh.status !== STATUS.TAGGING) return;
-    if (e instanceof MissingKeyError) {
-      // Leave it queued; tagging resumes once a key is saved.
-      fresh.status = STATUS.QUEUED;
-      paused = true;
-    } else {
-      fresh.status = STATUS.ERROR;
-    }
+    fresh.status = STATUS.ERROR;
     fresh.error = friendlyError(e);
     await saveItem(fresh);
   }

@@ -1,4 +1,4 @@
-// Walks through every item Claude tagged, one at a time.
+// Walks through every new item, one at a time.
 import { listItems, saveItem, deleteItem, STATUS } from '../items.js';
 import { mountEditor } from './editor.js';
 import { backHeader, icons, toast } from '../ui.js';
