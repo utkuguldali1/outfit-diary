@@ -447,3 +447,23 @@ body.cam-open #tabbar { display: none; }
 .card-sheet { max-height: 92vh; }
 .card-preview { width: 100%; border-radius: 16px; margin: 0 0 12px; box-shadow: 0 2px 12px rgba(38,33,58,.12); }
 .type-picks { padding: 8px 0 2px; }
+
+/* ---------- Demo mode ---------- */
+.demo-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  display: flex; justify-content: center; align-items: center; gap: 12px;
+  padding: calc(6px + var(--safe-t)) 16px 6px; font-size: 13px;
+  background: var(--ink); color: #fff;
+}
+.demo-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.demo-bar a { color: #fff; font-weight: 700; white-space: nowrap; }
+body.demo-on #view { padding-top: calc(52px + var(--safe-t)); }
+body.demo-on.cam-open .demo-bar { display: none; }
+.demo-loading {
+  position: fixed; inset: 0; z-index: 70; display: grid; place-items: center;
+  background: var(--bg); text-align: center; padding: 24px;
+}
+.demo-loading > div { width: min(320px, 100%); display: grid; gap: 10px; justify-items: center; }
+.demo-loading p { margin: 0; color: var(--muted); font-size: 14px; }
+.demo-loading .progress { width: 100%; }
+.demo-loading .spinner { color: var(--accent); }

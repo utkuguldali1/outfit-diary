@@ -6,7 +6,7 @@ import { getBody, getMannequin } from '../profile.js';
 import { presetById } from '../mannequin.js';
 import { outfitSVG } from '../outfit-render.js';
 import { garmentSVG } from '../garments.js';
-import { settings } from '../db.js';
+import { settings, isDemo } from '../db.js';
 import { friendlyError } from '../ai.js';
 import { isMock, seedDemoMonth } from '../mock.js';
 import { blobUrl } from '../image.js';
@@ -18,7 +18,8 @@ const catLabel = (c) => ({ upper: 'Top', lower: 'Bottom', outerwear: 'Outerwear'
 let lastKey = null; // remembered while the app is open
 
 export async function renderRecap(el) {
-  let key = lastKey || monthKey();
+  // In the demo, open on last month early in a month so the recap is full.
+  let key = lastKey || (isDemo() && new Date().getDate() < 15 ? shiftMonth(monthKey(), -1) : monthKey());
   let alive = true;
   let r = null, note = null, noteBusy = false, noteErr = '';
   const [body, mq] = await Promise.all([getBody(), getMannequin()]);
@@ -44,7 +45,7 @@ export async function renderRecap(el) {
           <button class="icon-btn" id="prev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button class="icon-btn" id="next" aria-label="Next month" ${isCurrent ? 'disabled' : ''}><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         </div></div>
-      ${isMock() ? `<div class="banner"><div><strong>Mock mode</strong><span>${r.empty ? 'Fill this month with demo outfits, selfies and ratings.' : 'Demo days can be removed any time.'}</span></div>
+      ${isMock() && !isDemo() ? `<div class="banner"><div><strong>Mock mode</strong><span>${r.empty ? 'Fill this month with demo outfits, selfies and ratings.' : 'Demo days can be removed any time.'}</span></div>
         ${r.empty ? '<button class="btn btn-primary" id="seed">Load demo month</button>' : '<button class="btn btn-ghost" id="unseed">Remove demo</button>'}</div>` : ''}
       ${r.empty ? emptyHTML(isCurrent) : bodyHTML()}`;
 

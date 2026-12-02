@@ -7,7 +7,7 @@ import { getWeather, describe, searchCity, setLocation, locate } from '../weathe
 import { stylistTurn } from '../stylist.js';
 import { listOutfits, saveDayOutfit, outfitForDate, todayKey, getSession, saveSession, clearSession } from '../outfits.js';
 import { friendlyError } from '../ai.js';
-import { settings } from '../db.js';
+import { settings, isDemo } from '../db.js';
 import { isMock, seedDemo } from '../mock.js';
 import { blobUrl } from '../image.js';
 import { esc, toast, cap } from '../ui.js';
@@ -39,7 +39,7 @@ export async function renderToday(el) {
   let c = await ctx();
 
   // ---------- Mock banner ----------
-  if (isMock()) {
+  if (isMock() && !isDemo()) {
     el.querySelector('#mock').innerHTML = `<div class="banner"><div><strong>Mock mode</strong><span>Demo data is on. Open with ?mock=0 to turn off.</span></div>
       ${c.items.some((i) => i.demo) ? '' : '<button class="btn btn-soft" id="seed">Demo closet</button>'}</div>`;
     const seed = el.querySelector('#seed');
