@@ -1,6 +1,6 @@
-// Inspiration screenshots + 5-question quiz -> Claude style profile.
+// Inspiration screenshots + 5-question quiz -> on-device style profile.
 import { listInspo, addInspo, deleteInspo, QUIZ, getQuiz, saveQuiz, quizDone, getStyle, saveStyle, inputsKey, MAX_INSPO, MIN_INSPO, GOOD_INSPO } from '../profile.js';
-import { buildStyleProfile, friendlyError } from '../claude.js';
+import { buildStyleProfile, friendlyError } from '../ai.js';
 import { styleBlocks } from './profile.js';
 import { blobUrl } from '../image.js';
 import { backHeader, esc, icons, toast } from '../ui.js';
@@ -12,7 +12,7 @@ export async function renderStyle(el) {
   el.innerHTML = `${backHeader('Style profile', '#/profile')}
     <div class="panel">
       <h2>1. Inspiration</h2>
-      <p class="hint">Screenshot outfits you love on Pinterest and add ${GOOD_INSPO} to ${MAX_INSPO} of them. Images are resized on this phone and sent to Claude only when you build the profile.</p>
+      <p class="hint">Screenshot outfits you love on Pinterest and add ${GOOD_INSPO} to ${MAX_INSPO} of them. Colors are read on this phone; images never leave it.</p>
       <div class="inspo-grid" id="inspo"></div>
       <p class="small muted" id="count" style="margin:10px 0 0"></p>
       <div id="upload" hidden><div class="progress"><i id="upBar"></i></div></div>
@@ -108,7 +108,7 @@ export async function renderStyle(el) {
     const list = await listInspo();
     busy = true;
     buildBtn.disabled = true;
-    buildBtn.innerHTML = '<span class="spinner"></span> Claude is studying your looks…';
+    buildBtn.innerHTML = '<span class="spinner"></span> Reading your looks…';
     try {
       const s = await buildStyleProfile({
         images: list.map((i) => i.image),

@@ -1,4 +1,4 @@
-// Daily log: mirror selfie with camera guide -> Claude matches pieces -> confirm -> thumbs up/down.
+// Daily log: mirror selfie with camera guide -> on-device color match -> confirm -> thumbs up/down.
 import { listItems, STATUS } from '../items.js';
 import { getBody, getMannequin } from '../profile.js';
 import { presetById } from '../mannequin.js';
@@ -6,7 +6,7 @@ import { listOutfits, outfitForDate, todayKey } from '../outfits.js';
 import { savePhoto, photosForDate, getPhoto, updatePhoto, getReference, setReference, ensureDay, saveDay, confirmWorn, rateDay, listPhotos } from '../log.js';
 import { matchPhoto } from '../matcher.js';
 import { openCamera, tipsHTML } from '../camera.js';
-import { friendlyError } from '../claude.js';
+import { friendlyError } from '../ai.js';
 import { isMock, demoSelfie, seedDemo } from '../mock.js';
 import { blobUrl } from '../image.js';
 import { esc, toast, cap, backHeader } from '../ui.js';
@@ -125,7 +125,7 @@ export async function renderLog(el, dateParam) {
     mainId = rec.id;
     if (wasFirstRef) toast('First photo saved as your reference');
     drawAll();
-    // Already logged: still let Claude check the framing of the new photo.
+    // Already logged: still check the light of the new photo.
     runMatch(rec, { framingOnly: !!(day && day.status === 'worn') });
   }
 
@@ -162,7 +162,7 @@ export async function renderLog(el, dateParam) {
   const drawMatch = () => {
     const box = el.querySelector('#match');
     if (matching) {
-      box.innerHTML = `<div class="panel look-wait"><span class="spinner" style="color:var(--accent)"></span><span>Claude is spotting your pieces…</span></div>`;
+      box.innerHTML = `<div class="panel look-wait"><span class="spinner" style="color:var(--accent)"></span><span>Looking for your pieces…</span></div>`;
       return;
     }
     const worn = day && day.status === 'worn';
@@ -190,7 +190,7 @@ export async function renderLog(el, dateParam) {
       }
       box.innerHTML = `<div class="panel">
         <h2>Match your pieces</h2>
-        ${matchError ? `<p class="hint err-text">${esc(matchError)}</p>` : '<p class="hint">Let Claude find your clothes in the photo.</p>'}
+        ${matchError ? `<p class="hint err-text">${esc(matchError)}</p>` : '<p class="hint">Find your clothes in the photo by color.</p>'}
         <div class="row"><button class="btn btn-ghost" id="manual">Pick myself</button><button class="btn btn-primary" id="retry">${matchError ? 'Try again' : 'Match now'}</button></div>
       </div>`;
       box.querySelector('#retry').onclick = () => { const p = photos.find((x) => x.id === mainId) || photos[0]; runMatch(p); };
@@ -203,7 +203,7 @@ export async function renderLog(el, dateParam) {
     for (const id of sel) if (!listed.has(id) && byId(id)) listed.set(id, { itemId: id });
     const rows = [...listed.values()].map((x) => pieceRow(byId(x.itemId), { toggle: true, conf: x.confidence, seen: x.seen }));
     box.innerHTML = `<div class="panel">
-      <div class="kicker">${editing ? 'Edit' : 'Claude found'}</div>
+      <div class="kicker">${editing ? 'Edit' : 'Found'}</div>
       <h2>Is this what you wore?</h2>
       ${m && m.message && !editing ? `<p class="hint">${esc(m.message)}</p>` : '<p class="hint">Tap ✓ to keep or remove a piece.</p>'}
       <ul class="pieces">${rows.join('') || '<li class="muted small">No pieces yet. Add them below.</li>'}</ul>
@@ -259,7 +259,7 @@ export async function renderLog(el, dateParam) {
     const r = day.rating;
     box.innerHTML = `<div class="panel rate">
       <h2>How did this outfit feel?</h2>
-      <p class="hint">Claude uses your ratings to pick better outfits.</p>
+      <p class="hint">Your ratings are used to pick better outfits.</p>
       <div class="row">
         <button class="rate-btn" data-r="1" aria-pressed="${r === 1}" aria-label="Thumbs up">👍<span>Loved it</span></button>
         <button class="rate-btn" data-r="-1" aria-pressed="${r === -1}" aria-label="Thumbs down">👎<span>Not really</span></button>
@@ -269,7 +269,7 @@ export async function renderLog(el, dateParam) {
         const v = +b.dataset.r;
         await rateDay(date, day.rating === v ? null : v);
         await load(); drawRate(); drawHist();
-        if (day.rating) toast(day.rating === 1 ? 'Noted. More looks like this.' : 'Noted. Claude will steer away from this combo.');
+        if (day.rating) toast(day.rating === 1 ? 'Noted. More looks like this.' : 'Noted. Suggestions will steer away from this combo.');
       };
     });
   };

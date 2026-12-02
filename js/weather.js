@@ -99,7 +99,7 @@ async function fetchForecast({ lat, lon }) {
   };
 }
 
-// One line for the Claude prompt.
+// One line summary of the weather.
 export function weatherText(w) {
   if (!w) return 'Weather unknown.';
   const p = w.parts || {};
