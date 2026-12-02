@@ -1,6 +1,5 @@
 import { listItems, addPhotos, retryAllFailed, STATUS } from '../items.js';
 import { settings, isDemo } from '../db.js';
-import { isMock } from '../mock.js';
 import { blobUrl } from '../image.js';
 import { esc, icons, toast } from '../ui.js';
 

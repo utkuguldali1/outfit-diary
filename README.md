@@ -11,6 +11,10 @@ Everything runs on the phone: no Claude API, no key, no cost. Only weather is fe
 ## Demo data
 Open http://localhost:8080/?mock=1 . Claude answers are faked and Today offers a demo closet. The Daily log tab offers demo selfies (normal, too dark, feet cut off). The Recap tab has a "Load demo month" button that fills the month with demo outfits, selfies and ratings ("Remove demo" clears them). Turn off with ?mock=0 .
 
+## Demo (filled app)
+Open the site with `?demo=1` (or tap "Try the demo closet" on the empty closet). It loads 37 real clothing photos, a mannequin, a style profile and last month's logged outfits into a separate demo database, so your own data is never touched. "Exit demo" (or `?demo=0`) goes back to your real closet.
+Demo photos: [Clothing dataset](https://github.com/alexeygrigorev/clothing-dataset) by Alexey Grigorev, free for any use. Mirror selfies in the demo are drawn, not real photos.
+
 ## Structure
 ```
 index.html             app shell + bottom tab bar
@@ -40,6 +44,7 @@ js/camera.js           full-screen mirror selfie camera with body outline, dista
 js/matcher.js          on-device color match of the selfie to wardrobe items
 js/recap.js            stage 5 monthly stats + missing-piece analysis
 js/recap-card.js       shareable recap image card (canvas, 1080x1350)
+js/demo.js             demo mode (?demo=1) with real clothing photos in demo/
 js/mock.js             mock mode (?mock=1) with fake Claude answers + demo closet
 js/views/              wardrobe, review, item, editor, settings, profile, body, style, placeholders
 ```

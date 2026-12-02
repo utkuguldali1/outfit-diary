@@ -35,7 +35,7 @@ export async function ensureDemo(onProgress = () => {}) {
     const blob = await fetchBlob('demo/clothes/' + it.file);
     const photo = await resize(blob, 1280, 0.85);
     const thumb = await resize(photo, 400, 0.8);
-    await db.put('items', { id: uid(), createdAt: now + n++ * 1000, updatedAt: now, status: 'confirmed', photo, thumb, tags: it.tags, error: null, wornCount: 0, demo: true });
+    await db.put('items', { id: uid(), createdAt: now - n++ * 1000, updatedAt: now, status: 'confirmed', photo, thumb, tags: it.tags, error: null, wornCount: 0, demo: true });
     tick('Adding clothes');
   }
 
