@@ -1,7 +1,7 @@
 // Mock mode for testing without spending API credits.
 // Open the app with ?mock=1 to turn it on (?mock=0 turns it off). Claude calls
 // return canned answers; weather falls back to fake data if Open-Meteo fails.
-import { db, uid, settings } from './db.js';
+import { db, uid, settings, isDemo } from './db.js';
 import { garmentSVG } from './garments.js';
 
 const KEY = 'od-mock';
@@ -11,7 +11,7 @@ try {
   if (q === '0') localStorage.removeItem(KEY);
 } catch { /* storage blocked */ }
 
-export const isMock = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
+export const isMock = () => { if (isDemo()) return true; try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -201,7 +201,7 @@ export async function mockRecapNote(facts) {
 
 // Fills a month with demo outfits, mirror selfies and ratings so the recap can be tried.
 // Records are marked demo: true and never overwrite a real day.
-export async function seedDemoMonth(key, onProgress = () => {}) {
+export async function seedDemoMonth(key, onProgress = () => {}, { skipToday = false } = {}) {
   const { resize } = await import('./image.js');
   const { getBody, getMannequin } = await import('./profile.js');
   const { presetById } = await import('./mannequin.js');
@@ -223,13 +223,14 @@ export async function seedDemoMonth(key, onProgress = () => {}) {
   const dates = [];
   for (let d = 1; d <= last; d++) {
     const date = `${key}-${String(d).padStart(2, '0')}`;
-    if (date > today || taken.has(date)) continue;
+    if (date > today || (skipToday && date === today) || taken.has(date)) continue;
     if (d % 4 === 3) continue; // skip some days, like real life
     dates.push(date);
   }
   // Favorites get worn more: weighted pick so the recap has a clear winner.
   const weighted = (list, n) => list.length ? list[[0, 0, 0, 1, 1, 2, 3, 0, 1, 4][n % 10] % list.length] : null;
   const RATING = [1, 1, null, 1, -1, 1, null, 1, 1, -1, 1, null];
+  const TITLES = ['Easy layers', 'Office casual', 'Weekend errands', 'Cozy knit day', 'Dinner out', 'Rainy commute', 'Clean basics', 'Coffee with friends'];
   let n = 0;
   for (const date of dates) {
     const useOne = ones.length && n % 7 === 5;
@@ -243,7 +244,7 @@ export async function seedDemoMonth(key, onProgress = () => {}) {
     const photo = { id: uid(), date, takenAt, source: 'demo-month', image, thumb, quality: { mean: 160, tooDark: false, tooBright: false }, framing: { fullBody: true, cutOff: [], lighting: 'good' }, demo: true };
     await db.put('photos', photo);
     await db.put('outfits', {
-      id: uid(), date, itemIds: picks.map((i) => i.id), title: 'Demo outfit', reason: '', weather: null,
+      id: uid(), date, itemIds: picks.map((i) => i.id), title: TITLES[n % TITLES.length], reason: '', weather: null,
       status: 'worn', rating: RATING[n % RATING.length], photoId: photo.id, photoIds: [photo.id],
       createdAt: takenAt, updatedAt: takenAt, loggedAt: takenAt, demo: true,
     });

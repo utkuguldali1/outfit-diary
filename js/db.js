@@ -1,5 +1,13 @@
 // Minimal promise wrapper around IndexedDB. Everything stays on this device.
-const DB_NAME = 'outfit-diary';
+// Demo mode (?demo=1) uses its own database, so real data is never touched.
+const DEMO_KEY = 'od-demo';
+try {
+  const q = new URLSearchParams(location.search).get('demo');
+  if (q === '1') localStorage.setItem(DEMO_KEY, '1');
+  if (q === '0') localStorage.removeItem(DEMO_KEY);
+} catch { /* storage blocked */ }
+export const isDemo = () => { try { return localStorage.getItem(DEMO_KEY) === '1'; } catch { return false; } };
+const DB_NAME = isDemo() ? 'outfit-diary-demo' : 'outfit-diary';
 export const DB_VERSION = 4;
 export const STORES = ['items', 'kv', 'inspo', 'outfits', 'photos'];
 

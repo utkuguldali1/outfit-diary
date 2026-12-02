@@ -1,4 +1,4 @@
-import { requestPersistence } from './db.js';
+import { requestPersistence, isDemo } from './db.js';
 import { resumeQueue } from './items.js';
 import { renderWardrobe } from './views/wardrobe.js';
 import { renderReview } from './views/review.js';
@@ -51,6 +51,14 @@ async function route() {
     console.error(e);
     view.innerHTML = `<div class="soon"><h1>Something went wrong</h1><p>${String(e.message || e)}</p></div>`;
   }
+}
+
+if (isDemo()) {
+  const { ensureDemo, demoBar, demoLoading } = await import('./demo.js');
+  demoBar();
+  const ui = demoLoading();
+  try { await ensureDemo(ui.update); } catch (e) { console.error('Demo setup failed', e); }
+  ui.done();
 }
 
 window.addEventListener('hashchange', route);

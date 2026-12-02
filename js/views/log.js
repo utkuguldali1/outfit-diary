@@ -8,6 +8,7 @@ import { matchPhoto } from '../matcher.js';
 import { openCamera, tipsHTML } from '../camera.js';
 import { friendlyError } from '../ai.js';
 import { isMock, demoSelfie, seedDemo } from '../mock.js';
+import { isDemo } from '../db.js';
 import { blobUrl } from '../image.js';
 import { esc, toast, cap, backHeader } from '../ui.js';
 
@@ -47,7 +48,7 @@ export async function renderLog(el, dateParam) {
 
   // ---------- Mock ----------
   if (isMock()) {
-    el.querySelector('#mock').innerHTML = `<div class="banner"><div><strong>Mock mode</strong><span>Try fake selfies: normal, too dark, or feet cut off.</span></div></div>`;
+    el.querySelector('#mock').innerHTML = `<div class="banner"><div><strong>${isDemo() ? 'Demo' : 'Mock mode'}</strong><span>${isDemo() ? 'No camera needed: try a sample selfie below (normal, too dark, feet cut off).' : 'Try fake selfies: normal, too dark, or feet cut off.'}</span></div></div>`;
   }
 
   // ---------- Photo ----------

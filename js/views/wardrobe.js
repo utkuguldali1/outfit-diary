@@ -1,5 +1,6 @@
 import { listItems, addPhotos, retryAllFailed, STATUS } from '../items.js';
-import { settings } from '../db.js';
+import { settings, isDemo } from '../db.js';
+import { isMock } from '../mock.js';
 import { blobUrl } from '../image.js';
 import { esc, icons, toast } from '../ui.js';
 
@@ -104,7 +105,8 @@ function badge(item) {
 
 function drawGrid(box, items, file) {
   if (!items.length) {
-    box.innerHTML = `<div class="empty">${icons.hanger}<h2>Your closet is empty</h2><p>Lay each piece flat or on a hanger, take a photo, then add them all at once.</p><button class="btn btn-primary" id="emptyAdd">${icons.plus}Add photos</button></div>`;
+    box.innerHTML = `<div class="empty">${icons.hanger}<h2>Your closet is empty</h2><p>Lay each piece flat or on a hanger, take a photo, then add them all at once.</p><button class="btn btn-primary" id="emptyAdd">${icons.plus}Add photos</button>
+      ${isDemo() ? '' : '<p class="small muted" style="margin-top:18px">Want to see it filled first?</p><a class="btn btn-soft" href="./?demo=1#/wardrobe">Try the demo closet</a>'}</div>`;
     box.querySelector('#emptyAdd').onclick = () => file.click();
     return;
   }

@@ -1,0 +1,1007 @@
+{
+ "items": [
+  {
+   "file": "grey-cable-sweater.jpg",
+   "source": "Longsleeve_0e14e000-69f7-4f11-a686-b98209cbff1d.jpg",
+   "tags": {
+    "name": "Grey cable-knit sweater",
+    "category": "upper",
+    "type": "sweater",
+    "colors": [
+     {
+      "name": "light grey",
+      "hex": "#C9CACC"
+     }
+    ],
+    "pattern": "knit",
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "styles": [
+     "cozy",
+     "classic"
+    ],
+    "warmth": 4,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "rust-turtleneck.jpg",
+   "source": "Longsleeve_79c670d3-6f98-4ba2-a9b9-7ae9bfc53f61.jpg",
+   "tags": {
+    "name": "Rust turtleneck",
+    "category": "upper",
+    "type": "turtleneck sweater",
+    "colors": [
+     {
+      "name": "rust",
+      "hex": "#9A4527"
+     }
+    ],
+    "pattern": "knit",
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "styles": [
+     "cozy",
+     "minimal"
+    ],
+    "warmth": 4,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "navy-turtleneck.jpg",
+   "source": "Longsleeve_836b07af-05de-4b66-b067-7043633f4890.jpg",
+   "tags": {
+    "name": "Navy fitted turtleneck",
+    "category": "upper",
+    "type": "turtleneck",
+    "colors": [
+     {
+      "name": "navy",
+      "hex": "#1C2440"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "styles": [
+     "minimal",
+     "classic"
+    ],
+    "warmth": 3,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "breton-top.jpg",
+   "source": "Longsleeve_ac18eb84-4759-4a12-b935-6f1f2a7b276d.jpg",
+   "tags": {
+    "name": "Striped breton top",
+    "category": "upper",
+    "type": "long sleeve top",
+    "colors": [
+     {
+      "name": "white",
+      "hex": "#F1F1EE"
+     },
+     {
+      "name": "navy",
+      "hex": "#2A3550"
+     }
+    ],
+    "pattern": "striped",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "classic",
+     "casual"
+    ],
+    "warmth": 2,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "cream-plaid-shirt.jpg",
+   "source": "Shirt_4196aee2-03cf-4996-b195-8dc05618bba0.jpg",
+   "tags": {
+    "name": "Cream plaid shirt",
+    "category": "upper",
+    "type": "shirt",
+    "colors": [
+     {
+      "name": "cream",
+      "hex": "#E9E4D8"
+     },
+     {
+      "name": "charcoal",
+      "hex": "#4A4A4A"
+     }
+    ],
+    "pattern": "checked",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "casual",
+     "classic"
+    ],
+    "warmth": 2,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "white-dress-shirt.jpg",
+   "source": "Shirt_7e200cc9-e2fe-40ae-9e69-0d3ef877241b.jpg",
+   "tags": {
+    "name": "White dress shirt",
+    "category": "upper",
+    "type": "shirt",
+    "colors": [
+     {
+      "name": "white",
+      "hex": "#EEF0F2"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "smart casual",
+     "formal"
+    ],
+    "warmth": 2,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "green-flannel.jpg",
+   "source": "Shirt_ceb9e75d-b804-472e-9869-98b2c698b370.jpg",
+   "tags": {
+    "name": "Navy-green flannel shirt",
+    "category": "upper",
+    "type": "flannel shirt",
+    "colors": [
+     {
+      "name": "navy",
+      "hex": "#232B45"
+     },
+     {
+      "name": "forest green",
+      "hex": "#3E5A3A"
+     }
+    ],
+    "pattern": "checked",
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "styles": [
+     "casual",
+     "streetwear"
+    ],
+    "warmth": 3,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "grey-chambray-shirt.jpg",
+   "source": "Shirt_dfee1bfa-3ef1-4f45-b0f6-6cbf95a48a80.jpg",
+   "tags": {
+    "name": "Grey chambray shirt",
+    "category": "upper",
+    "type": "shirt",
+    "colors": [
+     {
+      "name": "slate grey",
+      "hex": "#8D949C"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "smart casual",
+     "casual"
+    ],
+    "warmth": 2,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "grey-tee.jpg",
+   "source": "T-Shirt_54e2c8ea-58ef-4871-ae3f-75eabd9a2c6c.jpg",
+   "tags": {
+    "name": "Heather grey tee",
+    "category": "upper",
+    "type": "t-shirt",
+    "colors": [
+     {
+      "name": "heather grey",
+      "hex": "#A9A6A3"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "styles": [
+     "casual",
+     "minimal"
+    ],
+    "warmth": 1,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "stripe-tee.jpg",
+   "source": "T-Shirt_7ac0ac0e-6c82-4e13-890e-5186a62b7807.jpg",
+   "tags": {
+    "name": "Navy-coral striped tee",
+    "category": "upper",
+    "type": "t-shirt",
+    "colors": [
+     {
+      "name": "navy",
+      "hex": "#2E3A6B"
+     },
+     {
+      "name": "coral",
+      "hex": "#E7845F"
+     }
+    ],
+    "pattern": "striped",
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "styles": [
+     "casual"
+    ],
+    "warmth": 1,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "black-tee.jpg",
+   "source": "T-Shirt_7f9275de-c63f-46f2-8328-38bf0ae69655.jpg",
+   "tags": {
+    "name": "Black long tee",
+    "category": "upper",
+    "type": "t-shirt",
+    "colors": [
+     {
+      "name": "black",
+      "hex": "#1D1F24"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "styles": [
+     "minimal",
+     "edgy"
+    ],
+    "warmth": 1,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "turquoise-tee.jpg",
+   "source": "T-Shirt_fd3361c0-a56f-46db-9012-6ee55840447b.jpg",
+   "tags": {
+    "name": "Turquoise tee",
+    "category": "upper",
+    "type": "t-shirt",
+    "colors": [
+     {
+      "name": "turquoise",
+      "hex": "#2CA6C9"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "summer"
+    ],
+    "styles": [
+     "casual",
+     "sporty"
+    ],
+    "warmth": 1,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "navy-polo.jpg",
+   "source": "Polo_3c46e4cc-0254-44bd-87af-3627981ab4c1.jpg",
+   "tags": {
+    "name": "Navy polo",
+    "category": "upper",
+    "type": "polo",
+    "colors": [
+     {
+      "name": "navy",
+      "hex": "#1B2236"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "styles": [
+     "smart casual",
+     "classic"
+    ],
+    "warmth": 1,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "charcoal-zip-hoodie.jpg",
+   "source": "Hoodie_9edeb8a3-c80c-4dc7-b9a6-405cbaf4e2b4.jpg",
+   "tags": {
+    "name": "Charcoal zip hoodie",
+    "category": "upper",
+    "type": "hoodie",
+    "colors": [
+     {
+      "name": "charcoal",
+      "hex": "#45484C"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "sporty",
+     "casual"
+    ],
+    "warmth": 3,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "blue-jeans.jpg",
+   "source": "Pants_ad22bcd3-abd8-4b31-9605-2cc460b93e4a.jpg",
+   "tags": {
+    "name": "Mid-blue straight jeans",
+    "category": "lower",
+    "type": "jeans",
+    "colors": [
+     {
+      "name": "mid blue",
+      "hex": "#3F6EA8"
+     }
+    ],
+    "pattern": "denim",
+    "seasons": [
+     "spring",
+     "fall",
+     "winter"
+    ],
+    "styles": [
+     "casual"
+    ],
+    "warmth": 3,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "dark-jeans.jpg",
+   "source": "Pants_78ddd6f1-8d25-4e0b-b2d7-b28d55c77fe0.jpg",
+   "tags": {
+    "name": "Dark wash slim jeans",
+    "category": "lower",
+    "type": "jeans",
+    "colors": [
+     {
+      "name": "indigo",
+      "hex": "#2D3A52"
+     }
+    ],
+    "pattern": "denim",
+    "seasons": [
+     "spring",
+     "fall",
+     "winter"
+    ],
+    "styles": [
+     "casual",
+     "smart casual"
+    ],
+    "warmth": 3,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "grey-trousers.jpg",
+   "source": "Pants_122f0c94-4f37-4010-8c43-06d79bdf4433.jpg",
+   "tags": {
+    "name": "Grey relaxed trousers",
+    "category": "lower",
+    "type": "trousers",
+    "colors": [
+     {
+      "name": "grey",
+      "hex": "#8E9396"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "smart casual",
+     "minimal"
+    ],
+    "warmth": 2,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "wool-trousers.jpg",
+   "source": "Pants_103926d8-d84b-4cc4-97c9-2bdb9b82f728.jpg",
+   "tags": {
+    "name": "Grey wool wide-leg trousers",
+    "category": "lower",
+    "type": "trousers",
+    "colors": [
+     {
+      "name": "charcoal",
+      "hex": "#6E6B68"
+     }
+    ],
+    "pattern": "knit",
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "styles": [
+     "classic",
+     "smart casual"
+    ],
+    "warmth": 4,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "black-joggers.jpg",
+   "source": "Pants_1d407629-87e5-4702-b9fc-e3b19de93570.jpg",
+   "tags": {
+    "name": "Black joggers",
+    "category": "lower",
+    "type": "joggers",
+    "colors": [
+     {
+      "name": "black",
+      "hex": "#1B1D26"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "sporty",
+     "casual"
+    ],
+    "warmth": 2,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "black-cargo.jpg",
+   "source": "Pants_cc61f831-f33b-48e4-8623-6fde2a170987.jpg",
+   "tags": {
+    "name": "Black cargo pants",
+    "category": "lower",
+    "type": "cargo pants",
+    "colors": [
+     {
+      "name": "black",
+      "hex": "#1A1A1A"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "streetwear",
+     "edgy"
+    ],
+    "warmth": 3,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "denim-skirt.jpg",
+   "source": "Skirt_ecdc68a9-12c7-449b-ab3a-4b2a8e71b197.jpg",
+   "tags": {
+    "name": "Dark denim pencil skirt",
+    "category": "lower",
+    "type": "skirt",
+    "colors": [
+     {
+      "name": "dark denim",
+      "hex": "#33363F"
+     }
+    ],
+    "pattern": "denim",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "casual",
+     "classic"
+    ],
+    "warmth": 2,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "white-shorts.jpg",
+   "source": "Shorts_9935412e-9bfe-49be-b291-574c235e32fb.jpg",
+   "tags": {
+    "name": "White denim shorts",
+    "category": "lower",
+    "type": "shorts",
+    "colors": [
+     {
+      "name": "white",
+      "hex": "#EDEDEB"
+     }
+    ],
+    "pattern": "denim",
+    "seasons": [
+     "summer"
+    ],
+    "styles": [
+     "casual"
+    ],
+    "warmth": 1,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "denim-jacket.jpg",
+   "source": "Blazer_1a35c834-092c-4777-947f-566372c0221d.jpg",
+   "tags": {
+    "name": "Washed denim jacket",
+    "category": "outerwear",
+    "type": "denim jacket",
+    "colors": [
+     {
+      "name": "washed blue",
+      "hex": "#6F8BAE"
+     }
+    ],
+    "pattern": "denim",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "casual",
+     "streetwear"
+    ],
+    "warmth": 3,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "navy-bomber.jpg",
+   "source": "Blazer_28a99fdf-2a91-4e4c-889d-6311ba18f4c6.jpg",
+   "tags": {
+    "name": "Navy bomber jacket",
+    "category": "outerwear",
+    "type": "bomber jacket",
+    "colors": [
+     {
+      "name": "navy",
+      "hex": "#2C3B63"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "streetwear",
+     "casual"
+    ],
+    "warmth": 3,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "plaid-blazer.jpg",
+   "source": "Blazer_4242353e-2e82-4784-ad11-d49c10ee9808.jpg",
+   "tags": {
+    "name": "Grey check blazer",
+    "category": "outerwear",
+    "type": "blazer",
+    "colors": [
+     {
+      "name": "grey",
+      "hex": "#77777A"
+     },
+     {
+      "name": "cream",
+      "hex": "#D8D2C4"
+     }
+    ],
+    "pattern": "checked",
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "styles": [
+     "smart casual",
+     "classic"
+    ],
+    "warmth": 3,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "leather-jacket.jpg",
+   "source": "Blazer_fec21691-e1e1-40c1-84e3-1ae5d35a67dc.jpg",
+   "tags": {
+    "name": "Black leather biker jacket",
+    "category": "outerwear",
+    "type": "leather jacket",
+    "colors": [
+     {
+      "name": "black",
+      "hex": "#15151A"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "styles": [
+     "edgy",
+     "streetwear"
+    ],
+    "warmth": 4,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "tan-parka.jpg",
+   "source": "Outwear_69974463-ccef-4326-9df4-beac048309cb.jpg",
+   "tags": {
+    "name": "Tan hooded parka",
+    "category": "outerwear",
+    "type": "parka",
+    "colors": [
+     {
+      "name": "tan",
+      "hex": "#9C7650"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "casual"
+    ],
+    "warmth": 3,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "black-puffer.jpg",
+   "source": "Outwear_470928d2-ea1f-47de-878b-5645492db97e.jpg",
+   "tags": {
+    "name": "Long black quilted coat",
+    "category": "outerwear",
+    "type": "puffer coat",
+    "colors": [
+     {
+      "name": "black",
+      "hex": "#18191E"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "winter"
+    ],
+    "styles": [
+     "minimal",
+     "casual"
+    ],
+    "warmth": 5,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "white-sneakers.jpg",
+   "source": "Shoes_454fd50e-89eb-412b-b16c-17f1730ed9b5.jpg",
+   "tags": {
+    "name": "White canvas sneakers",
+    "category": "shoes",
+    "type": "sneakers",
+    "colors": [
+     {
+      "name": "off-white",
+      "hex": "#E9E7E1"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "summer",
+     "fall"
+    ],
+    "styles": [
+     "casual",
+     "minimal"
+    ],
+    "warmth": 1,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "blush-sneakers.jpg",
+   "source": "Shoes_22d0ec9a-ff45-4c64-8f2f-76ca9f1ad164.jpg",
+   "tags": {
+    "name": "Blush chunky sneakers",
+    "category": "shoes",
+    "type": "sneakers",
+    "colors": [
+     {
+      "name": "blush",
+      "hex": "#C9A69D"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "sporty",
+     "streetwear"
+    ],
+    "warmth": 2,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "brown-loafers.jpg",
+   "source": "Shoes_6f16e53a-4a25-4c8e-9dbf-705c682b1f87.jpg",
+   "tags": {
+    "name": "Brown leather loafers",
+    "category": "shoes",
+    "type": "loafers",
+    "colors": [
+     {
+      "name": "dark brown",
+      "hex": "#4A3528"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "classic",
+     "smart casual"
+    ],
+    "warmth": 2,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "blue-suede-sneakers.jpg",
+   "source": "Shoes_b5b1359c-f143-4955-a523-25c240777b9b.jpg",
+   "tags": {
+    "name": "Blue suede sneakers",
+    "category": "shoes",
+    "type": "sneakers",
+    "colors": [
+     {
+      "name": "cobalt",
+      "hex": "#2F7DD1"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "summer"
+    ],
+    "styles": [
+     "casual",
+     "sporty"
+    ],
+    "warmth": 2,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "black-heeled-boots.jpg",
+   "source": "Shoes_598fb3d5-2ffc-44f1-af7a-1346edafc364.jpg",
+   "tags": {
+    "name": "Black heeled boots",
+    "category": "shoes",
+    "type": "boots",
+    "colors": [
+     {
+      "name": "black",
+      "hex": "#1C1C22"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "styles": [
+     "edgy",
+     "classic"
+    ],
+    "warmth": 4,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "grey-dress.jpg",
+   "source": "Dress_f8aade97-3b1f-43d1-becb-9f12483fcc28.jpg",
+   "tags": {
+    "name": "Grey sheath dress",
+    "category": "onepiece",
+    "type": "dress",
+    "colors": [
+     {
+      "name": "grey",
+      "hex": "#6F7277"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "smart casual",
+     "minimal"
+    ],
+    "warmth": 2,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "navy-dress.jpg",
+   "source": "Dress_4e788cda-1b2a-43dd-ad4f-8a275475ea88.jpg",
+   "tags": {
+    "name": "Navy belted dress",
+    "category": "onepiece",
+    "type": "dress",
+    "colors": [
+     {
+      "name": "navy",
+      "hex": "#1E2742"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "spring",
+     "fall"
+    ],
+    "styles": [
+     "classic",
+     "smart casual"
+    ],
+    "warmth": 2,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "black-flat-cap.jpg",
+   "source": "Hat_d116fe9a-a72b-49e2-806d-e92f3a67a032.jpg",
+   "tags": {
+    "name": "Black flat cap",
+    "category": "accessory",
+    "type": "cap",
+    "colors": [
+     {
+      "name": "black",
+      "hex": "#232325"
+     }
+    ],
+    "pattern": "solid",
+    "seasons": [
+     "fall",
+     "winter"
+    ],
+    "styles": [
+     "classic"
+    ],
+    "warmth": 2,
+    "confidence": "high"
+   }
+  },
+  {
+   "file": "knit-beanie.jpg",
+   "source": "Hat_eadafb3f-4598-48f3-bc88-7cd88cb0b07f.jpg",
+   "tags": {
+    "name": "Grey-white knit beanie",
+    "category": "accessory",
+    "type": "beanie",
+    "colors": [
+     {
+      "name": "white",
+      "hex": "#E8E8E6"
+     },
+     {
+      "name": "grey",
+      "hex": "#8D8F93"
+     }
+    ],
+    "pattern": "knit",
+    "seasons": [
+     "winter"
+    ],
+    "styles": [
+     "cozy"
+    ],
+    "warmth": 4,
+    "confidence": "high"
+   }
+  }
+ ],
+ "inspo": [
+  "inspo-01.jpg",
+  "inspo-02.jpg",
+  "inspo-03.jpg",
+  "inspo-04.jpg",
+  "inspo-05.jpg",
+  "inspo-06.jpg",
+  "inspo-07.jpg",
+  "inspo-08.jpg",
+  "inspo-09.jpg",
+  "inspo-10.jpg"
+ ],
+ "inspoSources": [
+  "Blazer_69b8ce1a-99eb-4e45-83bd-d95b2e04f2e5.jpg",
+  "Dress_230ee7f3-a206-4804-9c23-8b5bda052140.jpg",
+  "Dress_9fdf4d40-5e5c-445a-ada6-bd87925609ca.jpg",
+  "Longsleeve_29ac1127-df39-48da-ac04-77981dfab4e9.jpg",
+  "Outwear_b3aaf6c8-759c-4b9d-b410-990377cb7f55.jpg",
+  "Shirt_118fb0e8-2783-4086-b81a-d2a332fbb4f2.jpg",
+  "Shirt_b09b92a8-4e52-4ac6-946b-6b8fbf83898f.jpg",
+  "Skirt_16dae877-412a-489e-8935-4bd08db2fa23.jpg",
+  "Skirt_36d30ee9-1a06-49a5-94ca-1e58f13e7dc2.jpg",
+  "Skirt_7e77ec6d-2bd6-45c7-9904-cf1fae288afc.jpg"
+ ]
+}
