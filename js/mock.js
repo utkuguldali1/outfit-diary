@@ -160,9 +160,9 @@ export async function mockMatch({ items, refOf, plannedIds, hint = '' }) {
 
 // Draws a fake mirror selfie of the given items so the log can be tried without a camera.
 // kind: 'ok' | 'dark' | 'cut'
-export async function demoSelfie(items, { body = null, variant = {}, kind = 'ok' } = {}) {
+export async function demoSelfie(items, { body = null, variant = {}, kind = 'ok', scale = 1 } = {}) {
   const { outfitSVG } = await import('./outfit-render.js');
-  const W = 900, H = 1600;
+  const W = Math.round(900 * scale), H = Math.round(1600 * scale);
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const ctx = c.getContext('2d');
@@ -183,7 +183,7 @@ export async function demoSelfie(items, { body = null, variant = {}, kind = 'ok'
   ctx.drawImage(img, (W - figW) / 2, top, figW, figH);
   // phone in hand
   ctx.fillStyle = '#2B2833';
-  ctx.fillRect(W * 0.6, H * 0.3, 60, 110);
+  ctx.fillRect(W * 0.6, H * 0.3, 60 * scale, 110 * scale);
   if (kind === 'dark') { ctx.fillStyle = 'rgba(8,6,14,.86)'; ctx.fillRect(0, 0, W, H); }
   return new Promise((res) => c.toBlob(res, 'image/jpeg', 0.88));
 }
@@ -201,7 +201,7 @@ export async function mockRecapNote(facts) {
 
 // Fills a month with demo outfits, mirror selfies and ratings so the recap can be tried.
 // Records are marked demo: true and never overwrite a real day.
-export async function seedDemoMonth(key, onProgress = () => {}, { skipToday = false } = {}) {
+export async function seedDemoMonth(key, onProgress = () => {}, { skipToday = false, fast = false } = {}) {
   const { resize } = await import('./image.js');
   const { getBody, getMannequin } = await import('./profile.js');
   const { presetById } = await import('./mannequin.js');
@@ -237,8 +237,9 @@ export async function seedDemoMonth(key, onProgress = () => {}, { skipToday = fa
     const picks = (useOne ? [ones[0]] : [weighted(tops, n), lows.length ? lows[(n * 3) % lows.length] : null])
       .concat([shoes.length ? shoes[(n * 5 + 1) % shoes.length] : null, outers.length && n % 2 ? outers[n % outers.length] : null])
       .filter(Boolean);
-    const blob = await demoSelfie(picks, { body, variant, kind: 'ok' });
-    const image = await resize(blob, 1000, 0.8);
+    // fast: draw at final size and store as is (demo setup on slow phones).
+    const blob = await demoSelfie(picks, { body, variant, kind: 'ok', scale: fast ? 0.6 : 1 });
+    const image = fast ? blob : await resize(blob, 1000, 0.8);
     const thumb = await resize(image, 360, 0.78);
     const takenAt = new Date(date + 'T08:30:00').getTime();
     const photo = { id: uid(), date, takenAt, source: 'demo-month', image, thumb, quality: { mean: 160, tooDark: false, tooBright: false }, framing: { fullBody: true, cutOff: [], lighting: 'good' }, demo: true };
