@@ -134,6 +134,19 @@ function handCtrl(d, side) {
   ];
 }
 
+function thumbCtrl(d, side) {
+  const arm = armCtrl(d, side);
+  const w = arm[arm.length - 1].p, e = arm[arm.length - 3].p;
+  const dir = w.clone().sub(e).normalize();
+  const s = d.s;
+  const at = (k, x, z) => w.clone().addScaledVector(dir, k * s).add(V(-side * x * s, 0, z * s));
+  return [
+    { p: at(2.2, 0.2, 2.2), a: 1.35 * s, b: 1.5 * s },
+    { p: at(5.2, 0.7, 3.9), a: 1.15 * s, b: 1.2 * s },
+    { p: at(8.2, 1.3, 4.3), a: 0.95 * s, b: 1.0 * s },
+  ];
+}
+
 // ---------- tube surface builder ----------
 
 const cr = (p0, p1, p2, p3, t) => {
@@ -174,7 +187,7 @@ function tAtY(ctrl, y) {
 // opts: t0/t1 (range), ease (cm added to radii), caps (round ends), gap (open-front half angle, rad),
 // steps (rings per control segment), seg (points per ring), period (pattern repeat, cm).
 function tube(ctrl, opts = {}) {
-  const { t0 = 0, t1 = 1, ease = 0, capStart = false, capEnd = false, capLen = 0.9, gap = 0, seg = 40, period = 6, scaleA = 1, scaleB = 1 } = opts;
+  const { t0 = 0, t1 = 1, ease = 0, capStart = false, capEnd = false, capLen = 0.9, gap = 0, range = null, seg = 40, period = 6, scaleA = 1, scaleB = 1 } = opts;
   const steps = Math.max(6, Math.round((opts.steps || 10) * (ctrl.length - 1) * (t1 - t0)));
   const rings = [];
   for (let i = 0; i <= steps; i++) {
@@ -212,7 +225,8 @@ function tube(ctrl, opts = {}) {
     if (Math.abs(t.z) <= 0.8 && side.x * Math.sign(-t.y || 1) < 0) side.negate();
     const e = 2 / (r.n || 2);
     const gp = typeof gap === 'function' ? gap(r.p.y) : gap;
-    const th0 = gp ? Math.PI / 2 + gp : 0, th1 = gp ? Math.PI / 2 + 2 * Math.PI - gp : 2 * Math.PI;
+    let th0 = gp ? Math.PI / 2 + gp : 0, th1 = gp ? Math.PI / 2 + 2 * Math.PI - gp : 2 * Math.PI;
+    if (range) [th0, th1] = range(r.p.y);
     for (let j = 0; j <= seg; j++) {
       const th = lerp(th0, th1, j / seg);
       const x = r.a * spow(Math.cos(th), e), z = r.b * spow(Math.sin(th), e);
@@ -232,7 +246,7 @@ function tube(ctrl, opts = {}) {
   geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geo.setIndex(idx);
   geo.computeVertexNormals();
-  if (!gap) {
+  if (!gap && !range) {
     // Weld the seam normals so there is no visible crease.
     const n = geo.attributes.normal;
     for (let i = 0; i < all.length; i++) {
@@ -394,7 +408,7 @@ function torsoGarment(d, { ease, hemY, gap = 0, flare = 1, collar = 0 }) {
   if (collar) ctrl.unshift({ p: V(0, d.shoulderY + 3 + collar, -0.4), a: d.neckR * 1.05, b: d.neckR * 1.0 });
   // Less ease at the neckline, a bit more over the shoulders.
   const grown = ctrl.map((r, i) => {
-    const e = i === 0 ? ease * 0.35 : r.p.y > d.armpitY && r.p.y < d.shoulderY ? ease * 1.25 : ease;
+    const e = i === 0 ? ease * 0.35 : r.p.y > d.armpitY && r.p.y < d.shoulderY ? ease * 1.1 : ease;
     return { ...r, a: r.a + e, b: r.b + e };
   });
   return tube(grown, { gap, period: 6 });
@@ -465,6 +479,10 @@ function addGarment(group, d, item, upperIndex) {
     const ease = /slim|legging|skinny/.test(t) ? 0.6 : 1.1;
     const hem = shape === 'shorts' ? lerp(d.crotchY, d.kneeY, 0.35) : d.ankleY + 2.4;
     add(pelvisGarment(d, 0.35));
+    const tcw = torsoCtrl(d);
+    const band = tube(tcw, { t0: tAtY(tcw, d.waistY + 1.6), t1: tAtY(tcw, d.waistY - 2.2), ease: 0.6, steps: 20 });
+    const bm = mat.clone(); bm.color = new THREE.Color(mat.map ? 0xdedede : mat.color).multiplyScalar(mat.map ? 1 : 0.9);
+    add(band, bm);
     for (const s of [1, -1]) add(legsGarment(d, s, hem, { ease, wide: shape === 'shorts' ? 1.12 : wide }));
     if (/jogger/.test(t)) for (const s of [1, -1]) {
       const leg = legCtrl(d, s);
@@ -483,7 +501,7 @@ function addGarment(group, d, item, upperIndex) {
     if (/jumpsuit/.test(t)) {
       add(pelvisGarment(d, 1)); for (const s of [1, -1]) add(legsGarment(d, s, d.ankleY + 2.4, { ease: 1, wide: 1.15 }));
     } else {
-      add(skirtGeo(d, lerp(d.kneeY, d.calfY, 0.25), /sheath|pencil|bodycon/.test(t) ? 1.04 : 1.2, 0.9));
+      add(skirtGeo(d, lerp(d.kneeY, d.calfY, 0.25), /sheath|pencil|bodycon/.test(t) ? 1.04 : 1.12, 0.9));
     }
     add(torsoGarment(d, { ease: 0.7, hemY: d.waistY - 0.5 }));
     for (const s of [1, -1]) add(sleeve(d, s, /sleeveless|slip/.test(t) ? 0.08 : 0.3, 0.6));
@@ -501,6 +519,7 @@ function addGarment(group, d, item, upperIndex) {
     const open = !/puffer|bomber|parka|hoodie/.test(t);
     add(torsoGarment(d, { ease, hemY, gap: open ? jacketGap(d, coat ? 0.1 : 0.16) : 0, flare: coat ? 1.12 : 1.02, collar: /parka|puffer|bomber/.test(t) ? 2 : 0 }));
     for (const s of [1, -1]) add(sleeve(d, s, 0.985, ease * 0.75));
+    if (open) addLapels(add, d, mat, ease, jacketGap(d, coat ? 0.1 : 0.16));
     if (/bomber/.test(t)) {
       const rib = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(item.tags.colors[0].hex).multiplyScalar(0.7), roughness: 0.95, bumpMap: fabricBumpTexture(), bumpScale: 1.5 });
       const tc = torsoCtrl(d);
@@ -540,15 +559,75 @@ function addGarment(group, d, item, upperIndex) {
   const hemY = crop ? d.waistY + 3 : tucked ? d.hipY - 1 : lerp(d.waistY, d.crotchY, 0.72);
   const ease = (/hoodie|sweater|sweatshirt|knit/.test(t) ? 1.5 : /fitted/.test(t) ? 0.45 : 0.85) + extra;
   const turtle = /turtle/.test(t);
-  add(torsoGarment(d, { ease, hemY, collar: turtle ? 6.5 * d.s : /polo|shirt/.test(t) && !/t-?shirt/.test(t) ? 1.6 : 0, gap: /zip/.test(t) && /hoodie/.test(t) ? 0.0 : 0 }));
+  const collared = /polo|shirt|blouse/.test(t) && !/t-?shirt|sweatshirt/.test(t);
+  add(torsoGarment(d, { ease, hemY, collar: turtle ? 6.5 * d.s : 0 }));
+  if (collared) addShirtCollar(add, d, mat, ease);
   for (const s of [1, -1]) add(sleeve(d, s, long ? (tucked ? 0.97 : 0.96) : /tank|camisole/.test(t) ? 0.06 : 0.36, ease * 0.8));
   if (/hoodie/.test(t)) {
-    // Hood folded on the back.
-    const hood = new THREE.TorusGeometry(d.neckR * 1.9, 2.6 * d.s, 14, 40, Math.PI * 1.2);
-    hood.scale(1.15, 1, 1.25);
-    const m = add(hood); m.rotation.set(Math.PI / 2 + 0.35, 0, Math.PI * 0.4 + Math.PI * 0.6 - Math.PI * 0.6); m.position.set(0, d.shoulderY + 1.5, -2.5);
-    m.rotation.z = -Math.PI * 1.1;
+    // Hood resting on the upper back, plus a rim around the neck.
+    const s = d.s;
+    const hood = new THREE.SphereGeometry(1, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2);
+    const m = add(hood);
+    m.scale.set(12 * s, 6 * s, 14 * s);
+    m.rotation.x = -Math.PI / 2 + 0.3;
+    m.position.set(0, d.shoulderY - 5 * s, -d.chestB * 0.55);
+    const rim = [
+      { p: V(0, d.shoulderY + 2.2, -0.9), a: d.neckR * 1.35 + ease, b: d.neckR * 1.25 + ease },
+      { p: V(0, d.shoulderY + 4.6, -1.3), a: d.neckR * 1.45 + ease, b: d.neckR * 1.3 + ease },
+    ];
+    add(tube(rim, { steps: 3, capLen: 0.3 }));
+    if (/zip/.test(t)) {
+      const zip = new THREE.MeshStandardMaterial({ color: '#2a2a2e', roughness: 0.4, metalness: 0.5 });
+      const tc = torsoShellCtrl(d, hemY);
+      add(tube(tc.map((r) => ({ ...r, a: r.a + ease + 0.15, b: r.b + ease + 0.15 })), { range: () => [Math.PI / 2 - 0.018, Math.PI / 2 + 0.018], seg: 2 }), zip);
+    }
   }
+}
+
+function darker(mat, k = 0.86) {
+  const m = mat.clone();
+  m.color = mat.color.clone().multiplyScalar(k);
+  return m;
+}
+
+// Notched lapels that fold back along the jacket opening, and a collar around the back of the neck.
+function addLapels(add, d, mat, ease, gapFn) {
+  const tc = torsoShellCtrl(d, d.waistY - 2).filter((r) => r.p.y > d.waistY - 3);
+  const ctrl = tc.map((r) => ({ ...r, a: r.a + ease + 0.45, b: r.b + ease + 0.45 }));
+  const top = d.shoulderY + 3;
+  const width = (y) => 0.42 * Math.sin(Math.PI * clamp((y - d.waistY) / (top - d.waistY), 0, 1) ** 0.8) ** 0.9;
+  const lm = darker(mat, 0.9);
+  for (const side of [1, -1]) {
+    add(tube(ctrl, { range: (y) => {
+      const g = gapFn(y), w = width(y);
+      return side > 0 ? [Math.PI / 2 - g - w, Math.PI / 2 - g] : [Math.PI / 2 + g, Math.PI / 2 + g + w];
+    }, seg: 12, steps: 14 }), lm);
+  }
+  const collar = [
+    { p: V(0, d.shoulderY + 2.6, -0.8), a: d.neckR * 1.3 + ease * 0.6, b: d.neckR * 1.2 + ease * 0.6 },
+    { p: V(0, d.shoulderY + 6.2, -1.4), a: d.neckR * 1.25 + ease * 0.5, b: d.neckR * 1.12 + ease * 0.5 },
+  ];
+  add(tube(collar, { range: () => [Math.PI / 2 + 0.75, Math.PI / 2 + 2 * Math.PI - 0.75], steps: 3, seg: 30 }), lm);
+}
+
+// Shirt / polo collar: a stand plus a fold that falls over it with two points at the front.
+function addShirtCollar(add, d, mat, ease) {
+  const nr = d.neckR, sy = d.shoulderY;
+  const stand = [
+    { p: V(0, sy + 2.4, -0.6), a: nr * 1.22 + ease * 0.4, b: nr * 1.12 + ease * 0.4 },
+    { p: V(0, sy + 5.4, -0.5), a: nr * 1.12 + 0.35, b: nr * 1.04 + 0.35 },
+  ];
+  add(tube(stand, { range: () => [Math.PI / 2 + 0.03, Math.PI / 2 + 2 * Math.PI - 0.03], steps: 3, seg: 36 }));
+  const fall = [
+    { p: V(0, sy + 5.8, -0.5), a: nr * 1.2 + 0.4, b: nr * 1.1 + 0.4 },
+    { p: V(0, sy + 3.2, -0.3), a: nr * 1.48 + ease * 0.5, b: nr * 1.38 + ease * 0.5 },
+    { p: V(0, sy + 1.2, 0.3), a: nr * 1.7 + ease * 0.5, b: nr * 1.6 + ease * 0.5 },
+  ];
+  // The fold reaches lower at the front: points are cut by a narrowing gap.
+  add(tube(fall, { range: (y) => {
+    const g = y < sy + 2.4 ? 0.5 : 0.04;
+    return [Math.PI / 2 + g, Math.PI / 2 + 2 * Math.PI - g];
+  }, steps: 4, seg: 40 }), darker(mat, 0.97));
 }
 
 // ---------- body ----------
@@ -573,12 +652,19 @@ function buildBody(d, mat) {
   ];
   add(tube(neck, { capEnd: true }));
   // Head: smooth abstract egg, slightly forward.
-  const head = new THREE.SphereGeometry(1, 48, 32);
-  const hm = add(head);
+  // Head: smooth egg (rounder crown, tapered chin), tilted slightly forward.
   const s = d.s;
-  hm.scale.set(7.7 * s, 11.6 * s, 9.6 * s);
-  hm.position.set(0, d.headTop - 11.6 * s, 1.1 * s);
-  hm.rotation.x = 0.12;
+  const prof = [];
+  for (let i = 0; i <= 32; i++) {
+    const t = i / 32, ang = t * Math.PI;
+    const r = Math.sin(ang) ** 0.9 * (1 - 0.13 * Math.cos(ang));
+    prof.push(new THREE.Vector2(Math.max(0.0001, r * 7.8 * s), -Math.cos(ang) * 11.8 * s));
+  }
+  const egg = new THREE.LatheGeometry(prof.reverse(), 56);
+  egg.scale(1, 1, 1.2);
+  const hm = add(egg);
+  hm.position.set(0, d.headTop - 11.8 * s, 1.2 * s);
+  hm.rotation.x = 0.14;
   // Shoulders, arms, hands, legs, feet.
   for (const side of [1, -1]) {
     const arm = armCtrl(d, side);
@@ -586,6 +672,7 @@ function buildBody(d, mat) {
     const bm = add(ball); bm.position.copy(arm[0].p);
     add(tube(arm, { capEnd: true, steps: 10 }));
     add(tube(handCtrl(d, side), { capStart: true, capEnd: true, steps: 8 }));
+    add(tube(thumbCtrl(d, side), { capStart: true, capEnd: true, steps: 6, seg: 20 }));
     add(tube(legCtrl(d, side), { capStart: true, capEnd: true, steps: 12 }));
     add(tube(footCtrl(d, side), { capStart: true, capEnd: true, steps: 8 }));
   }
