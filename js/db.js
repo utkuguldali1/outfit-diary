@@ -1,6 +1,7 @@
 // Minimal promise wrapper around IndexedDB. Everything stays on this device.
 const DB_NAME = 'outfit-diary';
-const DB_VERSION = 4;
+export const DB_VERSION = 4;
+export const STORES = ['items', 'kv', 'inspo', 'outfits', 'photos'];
 
 let dbPromise;
 
@@ -57,6 +58,8 @@ export const db = {
   all: (store) => tx(store, 'readonly', (s) => wrap(s.getAll())),
   put: (store, value, key) => tx(store, 'readwrite', (s) => wrap(key === undefined ? s.put(value) : s.put(value, key))),
   del: (store, key) => tx(store, 'readwrite', (s) => wrap(s.delete(key))),
+  keys: (store) => tx(store, 'readonly', (s) => wrap(s.getAllKeys())),
+  clear: (store) => tx(store, 'readwrite', (s) => wrap(s.clear())),
 };
 
 // Settings live in the "kv" store.
