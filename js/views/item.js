@@ -1,4 +1,4 @@
-import { getItem, saveItem, deleteItem, retry, STATUS } from '../items.js';
+import { getItem, saveItem, deleteItem, retry, replacePhoto, STATUS } from '../items.js';
 import { mountEditor } from './editor.js';
 import { blobUrl } from '../image.js';
 import { backHeader, esc, icons, toast } from '../ui.js';
@@ -39,11 +39,26 @@ export async function renderItem(el, id) {
 function drawEditor(el, item) {
   el.innerHTML = `${backHeader(item.tags ? item.tags.name : 'New item')}
     <div id="ed"></div>
+    <div class="replace-photo"><button class="btn btn-soft" id="rep">${item.photoLost || !item.photo ? 'Re-add photo' : 'Replace photo'}</button>
+      <input type="file" id="repFile" accept="image/*" hidden></div>
     <div class="sticky-actions">
       <button class="btn btn-ghost" id="del">${icons.trash}Delete</button>
       <button class="btn btn-primary" id="save">Save</button>
     </div>`;
   const ed = mountEditor(el.querySelector('#ed'), item);
+  const repFile = el.querySelector('#repFile');
+  el.querySelector('#rep').onclick = () => repFile.click();
+  repFile.onchange = async () => {
+    const f = repFile.files[0];
+    if (!f) return;
+    try {
+      const keep = ed.read(); // keep unsaved edits
+      await replacePhoto(item, f);
+      item.tags = keep;
+      toast('Photo updated');
+      drawEditor(el, item);
+    } catch (e) { console.warn(e); toast('Could not read that photo'); }
+  };
   el.querySelector('#save').onclick = async () => {
     item.tags = ed.read();
     item.status = STATUS.CONFIRMED;

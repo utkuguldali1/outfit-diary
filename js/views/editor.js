@@ -26,8 +26,8 @@ export function mountEditor(el, item) {
     </div>`;
 
   el.innerHTML = `
-    <div class="photo-lg">
-      <img src="${blobUrl(item.photo)}" alt="Photo of the item">
+    <div class="photo-lg${item.photo ? '' : ' lost'}">
+      ${item.photo ? `<img src="${blobUrl(item.photo)}" alt="Photo of the item" onerror="this.parentNode.classList.add('lost');this.remove()">` : ''}<span class="lost-note">Photo missing</span>
       <div class="svgprev" id="prev" title="Preview used on the mannequin"></div>
     </div>
     ${t.confidence === 'auto' ? '<div class="banner"><div><strong>Colors came from the photo</strong><span>Type is a guess, tap the right one if needed</span></div></div>' : ''}

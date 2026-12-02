@@ -467,3 +467,11 @@ body.demo-on.cam-open .demo-bar { display: none; }
 .demo-loading p { margin: 0; color: var(--muted); font-size: 14px; }
 .demo-loading .progress { width: 100%; }
 .demo-loading .spinner { color: var(--accent); }
+
+/* Lost photo (old iOS storage bug): placeholder + re-add */
+.card .thumb .lost-note, .photo-lg .lost-note { display: none; }
+.card .thumb.lost { display: flex; align-items: center; justify-content: center; }
+.card .thumb.lost .lost-note { display: block; text-align: center; font-size: 13px; line-height: 1.35; color: var(--muted, #777); padding: 8px; }
+.photo-lg.lost { min-height: 160px; display: flex; align-items: center; justify-content: center; }
+.photo-lg.lost .lost-note { display: block; color: var(--muted, #777); font-size: 14px; }
+.replace-photo { display: flex; justify-content: center; margin: -4px 0 14px; }

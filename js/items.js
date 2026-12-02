@@ -35,6 +35,15 @@ export async function addPhotos(files, onProgress = () => {}) {
   return done;
 }
 
+// Swap an item's photo (e.g. one lost to the old iOS storage bug), keeping its tags.
+export async function replacePhoto(item, file) {
+  item.photo = await resize(file, 1280, 0.85);
+  item.thumb = await resize(item.photo, 400, 0.8);
+  item.photoLost = false;
+  await saveItem(item);
+  return item;
+}
+
 // ---------- Tagging queue ----------
 const CONCURRENCY = 2;
 let running = 0;

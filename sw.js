@@ -1,5 +1,5 @@
 // Offline cache for the app shell. Bump VERSION whenever app files change.
-const VERSION = 'v9-demo';
+const VERSION = 'v10-photo-fix';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/db.js', 'js/image.js', 'js/ai.js', 'js/local/color.js', 'js/local/tagger.js', 'js/local/style.js', 'js/local/engine.js', 'js/local/pose.js', 'js/local/vision.js', 'js/local/classify.js', 'js/backup.js', 'js/items.js', 'js/garments.js', 'js/ui.js',
@@ -8,7 +8,7 @@ const SHELL = [
   'js/mannequin.js', 'js/profile.js', 'js/views/profile.js', 'js/views/body.js', 'js/views/style.js',
   'js/mock.js', 'js/weather.js', 'js/outfits.js', 'js/stylist.js', 'js/outfit-render.js', 'js/views/today.js',
   'js/log.js', 'js/matcher.js', 'js/camera.js', 'js/views/log.js',
-  'js/recap.js', 'js/recap-card.js', 'js/views/recap.js', 'js/demo.js',
+  'js/recap.js', 'js/recap-card.js', 'js/views/recap.js', 'js/demo.js', 'js/repair.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 
