@@ -83,7 +83,7 @@ export async function renderRecap(el) {
         ${note ? `<div class="kicker">This month</div><h2>${esc(note.headline)}</h2><p class="hint">${esc(note.note)}</p>`
           : `<h2>Your month at a glance</h2>
              ${noteErr ? `<p class="small err-text">${esc(noteErr)}</p>` : ''}
-             <button class="btn btn-soft btn-block" id="note-btn" ${noteBusy ? 'disabled' : ''}>${noteBusy ? '<span class="spinner"></span> Writing…' : 'Get This month on this month'}</button>`}
+             <button class="btn btn-soft btn-block" id="note-btn" ${noteBusy ? 'disabled' : ''}>${noteBusy ? '<span class="spinner"></span> Writing…' : 'Write a short note on this month'}</button>`}
         <div class="stat-row">
           <div class="stat"><b>${c.days}</b><span>outfits logged</span></div>
           <div class="stat"><b class="accent">${c.up}</b><span>loved 👍</span></div>

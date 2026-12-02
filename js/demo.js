@@ -4,7 +4,6 @@
 // Photos: Clothing dataset by Alexey Grigorev (free for any use),
 // https://github.com/alexeygrigorev/clothing-dataset
 import { db, uid, settings, isDemo } from './db.js';
-import { resize } from './image.js';
 import { saveBody, saveMannequin, saveQuiz, saveStyle, inputsKey, QUIZ } from './profile.js';
 import { presetById } from './mannequin.js';
 import { setLocation } from './weather.js';
@@ -23,20 +22,23 @@ async function fetchBlob(path) {
 
 export async function ensureDemo(onProgress = () => {}) {
   if (await settings.get(SEEDED)) return;
+  // Start clean if an earlier setup was cut off halfway.
+  for (const store of ['items', 'inspo', 'outfits', 'photos']) for (const r of await db.all(store)) await db.del(store, r.id);
   const data = await (await fetch('demo/demo.json')).json();
-  const total = data.items.length + data.inspo.length + 2;
+  const total = data.items.length + data.inspo.length + 40;
   let step = 0;
   const tick = (label) => onProgress(++step, total, label);
 
-  // Wardrobe: real photos, tags already confirmed.
+  // Wardrobe: real photos (already sized, with thumbnails), tags already confirmed.
   const now = Date.now() - 60 * 864e5;
-  let n = 0;
-  for (const it of data.items) {
-    const blob = await fetchBlob('demo/clothes/' + it.file);
-    const photo = await resize(blob, 1280, 0.85);
-    const thumb = await resize(photo, 400, 0.8);
-    await db.put('items', { id: uid(), createdAt: now - n++ * 1000, updatedAt: now, status: 'confirmed', photo, thumb, tags: it.tags, error: null, wornCount: 0, demo: true });
+  const loaded = await Promise.all(data.items.map(async (it) => {
+    const [photo, thumb] = await Promise.all([fetchBlob('demo/clothes/' + it.file), fetchBlob('demo/clothes/thumb/' + it.file)]);
     tick('Adding clothes');
+    return { it, photo, thumb };
+  }));
+  let n = 0;
+  for (const { it, photo, thumb } of loaded) {
+    await db.put('items', { id: uid(), createdAt: now - n++ * 1000, updatedAt: now, status: 'confirmed', photo, thumb, tags: it.tags, error: null, wornCount: 0, demo: true });
   }
 
   // Profile: measurements, mannequin, quiz, inspiration, style profile.
@@ -44,10 +46,10 @@ export async function ensureDemo(onProgress = () => {}) {
   await saveMannequin({ presetId: 'athletic', v: presetById('athletic').v });
   const quiz = { vibe: QUIZ[0].a[1], colors: QUIZ[1].a[0], fit: QUIZ[2].a[3], setting: QUIZ[3].a[2], risk: QUIZ[4].a[1] };
   await saveQuiz(quiz);
-  for (const f of data.inspo) {
-    const image = await resize(await fetchBlob('demo/inspo/' + f), 900, 0.82);
-    const thumb = await resize(image, 320, 0.78);
-    await db.put('inspo', { id: uid(), createdAt: Date.now(), image, thumb, demo: true });
+  const pics = await Promise.all(data.inspo.map((f) => fetchBlob('demo/inspo/' + f)));
+  let k = 0;
+  for (const image of pics) {
+    await db.put('inspo', { id: uid(), createdAt: Date.now() + k++, image, thumb: image, demo: true });
     tick('Adding inspiration');
   }
   const inspo = (await db.all('inspo')).sort((a, b) => a.createdAt - b.createdAt);
@@ -66,10 +68,11 @@ export async function ensureDemo(onProgress = () => {}) {
   await setLocation({ lat: 41.01, lon: 28.98, name: 'Istanbul', source: 'city' });
 
   // History: last month + this month, today left open to try the flow.
-  await seedDemoMonth(shiftMonth(monthKey(), -1));
-  tick('Logging last month');
-  await seedDemoMonth(monthKey(), () => {}, { skipToday: true });
-  tick('Logging this month');
+  const base = step;
+  let days = 0;
+  const dayTick = () => onProgress(Math.min(total - 1, base + ++days), total, 'Logging past outfits');
+  await seedDemoMonth(shiftMonth(monthKey(), -1), dayTick, { fast: true });
+  await seedDemoMonth(monthKey(), dayTick, { skipToday: true, fast: true });
   const first = (await db.all('photos')).sort((a, b) => a.takenAt - b.takenAt)[0];
   if (first) await settings.set('logRef', first.id);
 

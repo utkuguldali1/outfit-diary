@@ -1,5 +1,5 @@
 // Offline cache for the app shell. Bump VERSION whenever app files change.
-const VERSION = 'v8-demo';
+const VERSION = 'v9-demo';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/db.js', 'js/image.js', 'js/ai.js', 'js/local/color.js', 'js/local/tagger.js', 'js/local/style.js', 'js/local/engine.js', 'js/local/pose.js', 'js/local/vision.js', 'js/local/classify.js', 'js/backup.js', 'js/items.js', 'js/garments.js', 'js/ui.js',
