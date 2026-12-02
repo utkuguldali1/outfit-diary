@@ -1,6 +1,6 @@
 // Minimal promise wrapper around IndexedDB. Everything stays on this device.
 const DB_NAME = 'outfit-diary';
-const DB_VERSION = 2;
+const DB_VERSION = 4;
 
 let dbPromise;
 
@@ -20,6 +20,16 @@ function open() {
       if (e.oldVersion < 2) {
         // Stage 2: Pinterest / inspiration screenshots for the style profile.
         db.createObjectStore('inspo', { keyPath: 'id' });
+      }
+      if (e.oldVersion < 3) {
+        // Stage 3: outfits picked from daily suggestions (stage 4 adds photos + ratings).
+        const o = db.createObjectStore('outfits', { keyPath: 'id' });
+        o.createIndex('date', 'date');
+      }
+      if (e.oldVersion < 4) {
+        // Stage 4: every mirror selfie is kept, one record per photo.
+        const p = db.createObjectStore('photos', { keyPath: 'id' });
+        p.createIndex('date', 'date');
       }
     };
     req.onsuccess = () => resolve(req.result);

@@ -3,6 +3,7 @@
 import Anthropic from 'https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.8.0/+esm';
 import { settings } from './db.js';
 import { blobToBase64 } from './image.js';
+import { isMock, mockTags, mockStyle } from './mock.js';
 
 export const MODELS = [
   { id: 'claude-opus-5-5', label: 'Claude Opus 5.5 (best)' },
@@ -21,6 +22,7 @@ export class MissingKeyError extends Error {
 }
 
 async function client() {
+  if (isMock()) throw new Error('Mock mode: this call has no mock.');
   const apiKey = await settings.get('apiKey');
   if (!apiKey) throw new MissingKeyError();
   return new Anthropic({ apiKey, dangerouslyAllowBrowser: true, maxRetries: 3 });
@@ -38,15 +40,16 @@ function fallbackParams(m) {
   return {};
 }
 
-// One JSON call: send content, get back an object matching `schema`.
-export async function askJSON({ system, content, schema, maxTokens = 4000, effort = 'low' }) {
+// One JSON call: send content (or a whole conversation in `messages`), get back
+// an object matching `schema`.
+export async function askJSON({ system, content, messages, schema, maxTokens = 4000, effort = 'low' }) {
   const c = await client();
   const m = await model();
   const res = await c.beta.messages.create({
     model: m,
     max_tokens: maxTokens,
     system,
-    messages: [{ role: 'user', content }],
+    messages: messages || [{ role: 'user', content }],
     output_config: { effort, format: { type: 'json_schema', schema } },
     ...fallbackParams(m),
   });
@@ -68,6 +71,7 @@ export function friendlyError(err) {
 }
 
 export async function testKey() {
+  if (isMock()) return;
   const c = await client();
   const m = await model();
   await c.messages.create({ model: m, max_tokens: 16, messages: [{ role: 'user', content: 'Reply with OK.' }] });
@@ -106,6 +110,7 @@ Colors: give the real fabric color corrected for indoor lighting, as hex.
 If you are unsure, still give your best guess and set confidence to low.`;
 
 export async function tagItem(photoBlob) {
+  if (isMock()) return normalizeTags(await mockTags());
   const data = await blobToBase64(photoBlob);
   const out = await askJSON({
     system: TAG_SYSTEM,
@@ -168,6 +173,7 @@ Weigh the images and the quiz together; when they disagree, trust the images for
 Never comment on anyone's body, face or attractiveness. Keep every text field short and specific.`;
 
 export async function buildStyleProfile({ images, quiz }) {
+  if (isMock()) return normalizeStyle(await mockStyle());
   const content = [];
   for (const blob of images) {
     content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: await blobToBase64(blob) } });

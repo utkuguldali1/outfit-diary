@@ -1,11 +1,14 @@
 // Offline cache for the app shell. Bump VERSION whenever app files change.
-const VERSION = 'v2-stage2';
+const VERSION = 'v5-stage5';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/db.js', 'js/image.js', 'js/claude.js', 'js/items.js', 'js/garments.js', 'js/ui.js',
   'js/views/wardrobe.js', 'js/views/review.js', 'js/views/item.js', 'js/views/editor.js',
   'js/views/settings.js', 'js/views/soon.js',
   'js/mannequin.js', 'js/profile.js', 'js/views/profile.js', 'js/views/body.js', 'js/views/style.js',
+  'js/mock.js', 'js/weather.js', 'js/outfits.js', 'js/stylist.js', 'js/outfit-render.js', 'js/views/today.js',
+  'js/log.js', 'js/matcher.js', 'js/camera.js', 'js/views/log.js',
+  'js/recap.js', 'js/recap-card.js', 'js/views/recap.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 
