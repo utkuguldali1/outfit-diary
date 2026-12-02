@@ -39,6 +39,8 @@ js/weather.js          Open-Meteo weather + geolocation / city search
 js/stylist.js          outfit suggestion turns + quick-tap narrowing (stage 3)
 js/outfits.js          outfit history + today's session
 js/outfit-render.js    outfit drawn as flat SVG on the mannequin
+js/mannequin3d.js      3D mannequin + outfit (Three.js, built on device); try preview3d.html
+js/vendor/             Three.js r170 (MIT), vendored for offline use
 js/log.js              stage 4 photos, reference photo, light check, worn outfits, ratings
 js/camera.js           full-screen mirror selfie camera with body outline, distance lines, ghost overlay
 js/matcher.js          on-device color match of the selfie to wardrobe items
