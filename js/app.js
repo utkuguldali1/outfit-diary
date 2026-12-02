@@ -61,6 +61,8 @@ if (isDemo()) {
   ui.done();
 }
 
+const { repairStoredPhotos } = await import('./repair.js');
+await repairStoredPhotos();
 window.addEventListener('hashchange', route);
 route();
 requestPersistence();

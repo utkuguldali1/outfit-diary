@@ -115,7 +115,7 @@ function drawGrid(box, items, file) {
     const t = it.tags || {};
     const sw = (t.colors || []).map((c) => `<span class="swatch" style="background:${esc(c.hex)}"></span>`).join('');
     return `<a class="card" href="#/item/${it.id}">
-      <div class="thumb"><img src="${blobUrl(it.thumb)}" alt="" loading="lazy"></div>
+      <div class="thumb${it.thumb ? '' : ' lost'}">${it.thumb ? `<img src="${blobUrl(it.thumb)}" alt="" onerror="this.parentNode.classList.add('lost');this.remove()">` : ''}<span class="lost-note">Photo missing<br>tap to re-add</span></div>
       ${badge(it)}
       <div class="meta"><span class="name">${esc(t.name || 'New item')}</span><span class="swatches">${sw}</span></div>
     </a>`;

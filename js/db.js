@@ -59,12 +59,53 @@ function tx(store, mode, fn) {
   }));
 }
 
+// iOS Safari / WebKit can lose the file behind a Blob stored in IndexedDB:
+// the record survives (tags, colors) but the photo shows as a broken image.
+// So photos are stored as plain bytes (ArrayBuffer) and turned back into
+// in-memory Blobs on read. Code outside this file still sees Blobs.
+const isBin = (v) => v && typeof v === 'object' && v.__bin instanceof ArrayBuffer;
+async function enc(v) {
+  if (v instanceof Blob) {
+    try { return { __bin: await v.arrayBuffer(), type: v.type || 'image/jpeg' }; }
+    catch { return null; } // unreadable (file already lost)
+  }
+  if (Array.isArray(v)) return Promise.all(v.map(enc));
+  if (v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype) {
+    const o = {};
+    for (const [k, x] of Object.entries(v)) o[k] = await enc(x);
+    return o;
+  }
+  return v;
+}
+function dec(v) {
+  if (isBin(v)) return new Blob([v.__bin], { type: v.type });
+  if (Array.isArray(v)) return v.map(dec);
+  if (v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype) {
+    const o = {};
+    for (const [k, x] of Object.entries(v)) o[k] = dec(x);
+    return o;
+  }
+  return v;
+}
+export function hasRawBlob(v) {
+  if (v instanceof Blob) return true;
+  if (Array.isArray(v)) return v.some(hasRawBlob);
+  if (v && typeof v === 'object' && !isBin(v)) return Object.values(v).some(hasRawBlob);
+  return false;
+}
+
 const wrap = (req) => new Promise((res, rej) => { req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); });
 
 export const db = {
-  get: (store, key) => tx(store, 'readonly', (s) => wrap(s.get(key))),
-  all: (store) => tx(store, 'readonly', (s) => wrap(s.getAll())),
-  put: (store, value, key) => tx(store, 'readwrite', (s) => wrap(key === undefined ? s.put(value) : s.put(value, key))),
+  get: (store, key) => tx(store, 'readonly', (s) => wrap(s.get(key))).then(dec),
+  all: (store) => tx(store, 'readonly', (s) => wrap(s.getAll())).then(dec),
+  put: async (store, value, key) => {
+    const v = await enc(value); // bytes are read before the transaction opens
+    return tx(store, 'readwrite', (s) => wrap(key === undefined ? s.put(v) : s.put(v, key)));
+  },
+  // Raw read without Blob decoding (used by the one-time repair).
+  rawAll: (store) => tx(store, 'readonly', (s) => wrap(s.getAll())),
+  rawEntries: (store) => tx(store, 'readonly', (s) => Promise.all([wrap(s.getAllKeys()), wrap(s.getAll())])),
   del: (store, key) => tx(store, 'readwrite', (s) => wrap(s.delete(key))),
   keys: (store) => tx(store, 'readonly', (s) => wrap(s.getAllKeys())),
   clear: (store) => tx(store, 'readwrite', (s) => wrap(s.clear())),
